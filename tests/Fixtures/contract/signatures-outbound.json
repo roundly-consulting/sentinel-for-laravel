@@ -1,0 +1,436 @@
+{
+    "note": "PHP-signed requests: created 1800000000, no nonce. hmac = the \"partner\" key (PARTNER_SECRET), ed25519 = the format-v1 Ed25519 key as \"partner-ed\".",
+    "created": 1800000000,
+    "keys": {
+        "hmac": {
+            "kid": "partner",
+            "algorithm": "hmac-sha256",
+            "material": "base64:cGFydG5lci1zaGFyZWQtc2VjcmV0LTMyLWJ5dGVzLWxvbmctZm9yLWhtYWM="
+        },
+        "ed25519": {
+            "kid": "partner-ed",
+            "algorithm": "ed25519",
+            "material": "base64:dtsKmWUtkGj1rvqFb9rJiPKxTYjcu/gwVJLANBx1pMUSoQXeLm7Blwu1t2tkWmnT89Mm7UUZAjkgXF6Q3pqnBQ=="
+        }
+    },
+    "cases": [
+        {
+            "key": "hmac",
+            "name": "post",
+            "options": [],
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "signed": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:zcQNPB4cIhajZkgl8T5DBZTLNpW0KcX3e49LBOE2EAk=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "base": "\"@method\": POST\n\"@authority\": api.example.com\n\"@path\": /events\n\"@query\": ?b=2&a=1\n\"content-digest\": sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:\n\"content-type\": application/json\n\"@signature-params\": (\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\""
+        },
+        {
+            "key": "hmac",
+            "name": "get-all-options",
+            "options": {
+                "expires_in": 60,
+                "tag": "app",
+                "include_alg": true
+            },
+            "request": {
+                "method": "GET",
+                "url": "https://api.example.com/status",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ]
+                ],
+                "body": ""
+            },
+            "signed": {
+                "method": "GET",
+                "url": "https://api.example.com/status",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\");created=1800000000;expires=1800000060;keyid=\"partner\";alg=\"hmac-sha256\";tag=\"app\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:Mu1fnOj2fYRh0pVSikucO/5yzFBsUdIq47+Cg6edPac=:"
+                    ]
+                ],
+                "body": ""
+            },
+            "base": "\"@method\": GET\n\"@authority\": api.example.com\n\"@path\": /status\n\"@signature-params\": (\"@method\" \"@authority\" \"@path\");created=1800000000;expires=1800000060;keyid=\"partner\";alg=\"hmac-sha256\";tag=\"app\""
+        },
+        {
+            "key": "hmac",
+            "name": "sha-512-digest",
+            "options": {
+                "digest": "sha-512"
+            },
+            "request": {
+                "method": "PATCH",
+                "url": "https://api.example.com/items/7",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "text/plain"
+                    ]
+                ],
+                "body": "hello"
+            },
+            "signed": {
+                "method": "PATCH",
+                "url": "https://api.example.com/items/7",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "text/plain"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-512=:m3HSJL1i83hdltRq0+o9czGb+8KJDKra4t/3JRlnPKcjI8PZm6XBHXx6zG4UuMXaDEZjR1wuXDre9G9zvN7AQw==:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:npzTUevR+XXEoVKwHbasMOX0Q1Gp5j4PhYEzjx/LjCU=:"
+                    ]
+                ],
+                "body": "hello"
+            },
+            "base": "\"@method\": PATCH\n\"@authority\": api.example.com\n\"@path\": /items/7\n\"content-digest\": sha-512=:m3HSJL1i83hdltRq0+o9czGb+8KJDKra4t/3JRlnPKcjI8PZm6XBHXx6zG4UuMXaDEZjR1wuXDre9G9zvN7AQw==:\n\"content-type\": text/plain\n\"@signature-params\": (\"@method\" \"@authority\" \"@path\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\""
+        },
+        {
+            "key": "hmac",
+            "name": "port-and-encoding",
+            "options": [],
+            "request": {
+                "method": "PUT",
+                "url": "http://api.example.com:8080/a%20b/c?x=%20y&z",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com:8080"
+                    ],
+                    [
+                        "content-type",
+                        "text/plain"
+                    ]
+                ],
+                "body": "body"
+            },
+            "signed": {
+                "method": "PUT",
+                "url": "http://api.example.com:8080/a%20b/c?x=%20y&z",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com:8080"
+                    ],
+                    [
+                        "content-type",
+                        "text/plain"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:Iw2DWNyOiJC0xY3utikS7i8gNXrpKlzIYbmOaP4xrLU=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:9HJWMiIQLduy50joyp8OD/qvrIoOcuNdR7s1mjW73IA=:"
+                    ]
+                ],
+                "body": "body"
+            },
+            "base": "\"@method\": PUT\n\"@authority\": api.example.com:8080\n\"@path\": /a%20b/c\n\"@query\": ?x=%20y&z\n\"content-digest\": sha-256=:Iw2DWNyOiJC0xY3utikS7i8gNXrpKlzIYbmOaP4xrLU=:\n\"content-type\": text/plain\n\"@signature-params\": (\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\""
+        },
+        {
+            "key": "hmac",
+            "name": "default-port",
+            "options": [],
+            "request": {
+                "method": "DELETE",
+                "url": "https://api.example.com/x",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com:443"
+                    ]
+                ],
+                "body": ""
+            },
+            "signed": {
+                "method": "DELETE",
+                "url": "https://api.example.com/x",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com:443"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\");created=1800000000;keyid=\"partner\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:BPH1egLDn2eGWuRRb4aCu+qWMIzG0wos9X/v3IdKF0c=:"
+                    ]
+                ],
+                "body": ""
+            },
+            "base": "\"@method\": DELETE\n\"@authority\": api.example.com\n\"@path\": /x\n\"@signature-params\": (\"@method\" \"@authority\" \"@path\");created=1800000000;keyid=\"partner\""
+        },
+        {
+            "key": "hmac",
+            "name": "keeps-other-signatures",
+            "options": {
+                "label": "sig2"
+            },
+            "request": {
+                "method": "GET",
+                "url": "https://api.example.com/",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "signature-input",
+                        "sig0=();created=1;keyid=\"other\""
+                    ],
+                    [
+                        "signature",
+                        "sig0=:AAAA:"
+                    ]
+                ],
+                "body": ""
+            },
+            "signed": {
+                "method": "GET",
+                "url": "https://api.example.com/",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "signature-input",
+                        "sig0=();created=1;keyid=\"other\", sig2=(\"@method\" \"@authority\" \"@path\");created=1800000000;keyid=\"partner\""
+                    ],
+                    [
+                        "signature",
+                        "sig0=:AAAA:, sig2=:No6gYCcmmCKDFFYr/YsVakk1bBLVwfXePlvDQz6Fxu4=:"
+                    ]
+                ],
+                "body": ""
+            },
+            "base": "\"@method\": GET\n\"@authority\": api.example.com\n\"@path\": /\n\"@signature-params\": (\"@method\" \"@authority\" \"@path\");created=1800000000;keyid=\"partner\""
+        },
+        {
+            "key": "hmac",
+            "name": "custom-components",
+            "options": {
+                "components": [
+                    "@method",
+                    "@target-uri",
+                    "@scheme",
+                    "x-trace",
+                    "content-digest"
+                ]
+            },
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/hooks",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "x-trace",
+                        "a  b"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ]
+                ],
+                "body": "{}"
+            },
+            "signed": {
+                "method": "POST",
+                "url": "https://api.example.com/hooks",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "x-trace",
+                        "a  b"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@target-uri\" \"@scheme\" \"x-trace\" \"content-digest\");created=1800000000;keyid=\"partner\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:T04szZ6eJRfQvFAf62R/ze4EZXiX7T23AYi+fsfcrYg=:"
+                    ]
+                ],
+                "body": "{}"
+            },
+            "base": "\"@method\": POST\n\"@target-uri\": https://api.example.com/hooks\n\"@scheme\": https\n\"x-trace\": a  b\n\"content-digest\": sha-256=:RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=:\n\"@signature-params\": (\"@method\" \"@target-uri\" \"@scheme\" \"x-trace\" \"content-digest\");created=1800000000;keyid=\"partner\""
+        },
+        {
+            "key": "ed25519",
+            "name": "post",
+            "options": [],
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "signed": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner-ed\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:Qxz0L0pLHvHHTQ4Ags/eZZqByMAdjrJyP1m/JLH8bUBPEulPFoGxM/cQVVUzI6T+RVlpB7UsQFK1OHprMxxrDA==:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "base": "\"@method\": POST\n\"@authority\": api.example.com\n\"@path\": /events\n\"@query\": ?b=2&a=1\n\"content-digest\": sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:\n\"content-type\": application/json\n\"@signature-params\": (\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner-ed\""
+        },
+        {
+            "key": "ed25519",
+            "name": "with-alg",
+            "options": {
+                "include_alg": true
+            },
+            "request": {
+                "method": "GET",
+                "url": "https://api.example.com/status?q",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ]
+                ],
+                "body": ""
+            },
+            "signed": {
+                "method": "GET",
+                "url": "https://api.example.com/status?q",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\");created=1800000000;keyid=\"partner-ed\";alg=\"ed25519\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:zc8bLfos3xiBiJCLnVbxbaPYEfHFrtND2pgOZddkAk9gyzqqi2Kt2OoUQ2z2rUG9290TIB5bI168NlwhY+J7Dw==:"
+                    ]
+                ],
+                "body": ""
+            },
+            "base": "\"@method\": GET\n\"@authority\": api.example.com\n\"@path\": /status\n\"@query\": ?q\n\"@signature-params\": (\"@method\" \"@authority\" \"@path\" \"@query\");created=1800000000;keyid=\"partner-ed\";alg=\"ed25519\""
+        }
+    ]
+}

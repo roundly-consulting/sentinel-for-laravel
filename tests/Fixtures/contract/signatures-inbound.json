@@ -1,0 +1,1581 @@
+{
+    "note": "Requests verified by PHP's default profile against the \"partner\" key (PARTNER_SECRET) in the http ring (config driver, previous). `config` overrides sentinel.* keys for the case; each verdict is one verify() of the same request, nonces remembered across them.",
+    "secret": "base64:cGFydG5lci1zaGFyZWQtc2VjcmV0LTMyLWJ5dGVzLWxvbmctZm9yLWhtYWM=",
+    "cases": [
+        {
+            "name": "accepted",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"br0S5GtjI-HP5DMjdVU8Tv475z9q0bmu\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:acf01ifX7KefJnfUjjQQivvB09a+AHtHk6yjvkYhmDo=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "accepted"
+            ]
+        },
+        {
+            "name": "replayed",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"jiLLGBDqz0QbqDhaf5nr65KSsHfQojtH\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:06ro5kKrb+aLn6LxuyafPTmr7c2zrRawx1ow1h307Sc=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "accepted",
+                "replayed"
+            ]
+        },
+        {
+            "name": "no signature",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ]
+                ],
+                "body": ""
+            },
+            "verdicts": [
+                "missing_signature"
+            ]
+        },
+        {
+            "name": "an unparsable input",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature",
+                        "sig1=:acf01ifX7KefJnfUjjQQivvB09a+AHtHk6yjvkYhmDo=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(("
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "malformed"
+            ]
+        },
+        {
+            "name": "a signature that is not bytes",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"br0S5GtjI-HP5DMjdVU8Tv475z9q0bmu\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=\"abc\""
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "malformed"
+            ]
+        },
+        {
+            "name": "a label without a signature",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"br0S5GtjI-HP5DMjdVU8Tv475z9q0bmu\""
+                    ],
+                    [
+                        "signature",
+                        "sig2=:AAAA:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "missing_signature"
+            ]
+        },
+        {
+            "name": "two labels",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=();created=1;keyid=\"x\", sig2=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"7aEjTb05tdTrPBbuqEDyGqi9k_wtpp7d\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:AAAA:, sig2=:/uBwvhZn80mg3xNBH9IqjlBPnVvWVlIR4ZuR8ngx1JE=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "ambiguous_signature"
+            ]
+        },
+        {
+            "name": "no keyid",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature",
+                        "sig1=:acf01ifX7KefJnfUjjQQivvB09a+AHtHk6yjvkYhmDo=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\");created=1800000000;nonce=\"n\""
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "missing_parameter"
+            ]
+        },
+        {
+            "name": "no created",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature",
+                        "sig1=:acf01ifX7KefJnfUjjQQivvB09a+AHtHk6yjvkYhmDo=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\");keyid=\"partner\";nonce=\"n\""
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "missing_parameter"
+            ]
+        },
+        {
+            "name": "no nonce",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:zcQNPB4cIhajZkgl8T5DBZTLNpW0KcX3e49LBOE2EAk=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "missing_parameter"
+            ]
+        },
+        {
+            "name": "created as a string",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature",
+                        "sig1=:acf01ifX7KefJnfUjjQQivvB09a+AHtHk6yjvkYhmDo=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\");created=\"1800000000\";keyid=\"partner\";nonce=\"n\""
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "malformed"
+            ]
+        },
+        {
+            "name": "an over-long nonce",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature",
+                        "sig1=:acf01ifX7KefJnfUjjQQivvB09a+AHtHk6yjvkYhmDo=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\");created=1800000000;keyid=\"partner\";nonce=\"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\""
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "malformed"
+            ]
+        },
+        {
+            "name": "a duplicate component",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature",
+                        "sig1=:acf01ifX7KefJnfUjjQQivvB09a+AHtHk6yjvkYhmDo=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@method\");created=1800000000;keyid=\"partner\";nonce=\"n\""
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "malformed"
+            ]
+        },
+        {
+            "name": "an uppercase component",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature",
+                        "sig1=:acf01ifX7KefJnfUjjQQivvB09a+AHtHk6yjvkYhmDo=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"Content-Type\");created=1800000000;keyid=\"partner\";nonce=\"n\""
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "malformed"
+            ]
+        },
+        {
+            "name": "a component parameter",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature",
+                        "sig1=:acf01ifX7KefJnfUjjQQivvB09a+AHtHk6yjvkYhmDo=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"content-type\";sf);created=1800000000;keyid=\"partner\";nonce=\"n\""
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "unsupported_component"
+            ]
+        },
+        {
+            "name": "@request-target",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature",
+                        "sig1=:acf01ifX7KefJnfUjjQQivvB09a+AHtHk6yjvkYhmDo=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@request-target\");created=1800000000;keyid=\"partner\";nonce=\"n\""
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "unsupported_component"
+            ]
+        },
+        {
+            "name": "an unknown derived component",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature",
+                        "sig1=:acf01ifX7KefJnfUjjQQivvB09a+AHtHk6yjvkYhmDo=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@everything\");created=1800000000;keyid=\"partner\";nonce=\"n\""
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "unsupported_component"
+            ]
+        },
+        {
+            "name": "a required component not covered",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@authority\" \"@path\" \"@query\" \"content-digest\");created=1800000000;keyid=\"partner\";nonce=\"-c1oHtzZ1GkDskImzkv6qAiajC5F1Psr\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:VWsdloZCpfCS04BvhQIZ3IqS6aaGRoAgj5WsryLkpo8=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "missing_component"
+            ]
+        },
+        {
+            "name": "the query not covered",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"content-digest\");created=1800000000;keyid=\"partner\";nonce=\"RGG8mMFO88cUDV3Fcc23nVNHFmiPUFHE\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:Fpk/NhvTONqPDudsqIVqCg6DiWhDLNwMdPS/StiNTRI=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "missing_component"
+            ]
+        },
+        {
+            "name": "the body not covered",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\");created=1800000000;keyid=\"partner\";nonce=\"DE34fxIKp-YloIJ3CzZUAEduD79Q0mBf\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:Ar2CPokiZuGJ11pbcVzRNhuih7vnHh0wdbHS/B729ms=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "missing_component"
+            ]
+        },
+        {
+            "name": "a covered header that is gone",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"x-trace\");created=1800000000;keyid=\"partner\";nonce=\"NUQxcN24wtoCkkKcx9RI-0tybV1ioQJf\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:6aQf3YDHht3j6QvSnfNmPqX6VHpxwOEtTeAtJqEWcfI=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "missing_component"
+            ]
+        },
+        {
+            "name": "a covered header that is present",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "x-trace",
+                        "t"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"x-trace\");created=1800000000;keyid=\"partner\";nonce=\"NUQxcN24wtoCkkKcx9RI-0tybV1ioQJf\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:6aQf3YDHht3j6QvSnfNmPqX6VHpxwOEtTeAtJqEWcfI=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "accepted"
+            ]
+        },
+        {
+            "name": "an unknown key",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature",
+                        "sig1=:acf01ifX7KefJnfUjjQQivvB09a+AHtHk6yjvkYhmDo=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"stranger\";nonce=\"br0S5GtjI-HP5DMjdVU8Tv475z9q0bmu\""
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "unknown_key"
+            ]
+        },
+        {
+            "name": "an unsupported alg",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature",
+                        "sig1=:acf01ifX7KefJnfUjjQQivvB09a+AHtHk6yjvkYhmDo=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;alg=\"rsa-pss-sha512\";keyid=\"partner\";nonce=\"br0S5GtjI-HP5DMjdVU8Tv475z9q0bmu\""
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "unsupported_algorithm"
+            ]
+        },
+        {
+            "name": "another alg",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature",
+                        "sig1=:Ci5QjOXWuiUYMh2JLCYQObnntifaky2GviFvbiR8R1k=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"GeEB2Bvk0gVpaK0B0UFktUdupczQbj_w\";alg=\"ed25519\""
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "algorithm_mismatch"
+            ]
+        },
+        {
+            "name": "the right alg",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"GeEB2Bvk0gVpaK0B0UFktUdupczQbj_w\";alg=\"hmac-sha256\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:Ci5QjOXWuiUYMh2JLCYQObnntifaky2GviFvbiR8R1k=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "accepted"
+            ]
+        },
+        {
+            "name": "a tampered body",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"br0S5GtjI-HP5DMjdVU8Tv475z9q0bmu\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:acf01ifX7KefJnfUjjQQivvB09a+AHtHk6yjvkYhmDo=:"
+                    ]
+                ],
+                "body": "{\"event\":\"refunded\"}"
+            },
+            "verdicts": [
+                "digest_mismatch"
+            ]
+        },
+        {
+            "name": "a deprecated digest only",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\");created=1800000000;keyid=\"partner\";nonce=\"1ZNJIeKX4n1CGUPj-5ODhlKqa-Wa7UZL\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:GJt8pIbDzZgsA8RXZsSDny6JjfaDZrQRN/gIxulriFw=:"
+                    ],
+                    [
+                        "content-digest",
+                        "md5=:Sd/dVLAcvNLSq16eXua5uQ==:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "unsupported_digest"
+            ]
+        },
+        {
+            "name": "a tampered covered header",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"br0S5GtjI-HP5DMjdVU8Tv475z9q0bmu\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:acf01ifX7KefJnfUjjQQivvB09a+AHtHk6yjvkYhmDo=:"
+                    ],
+                    [
+                        "content-type",
+                        "text/plain"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "invalid_signature"
+            ]
+        },
+        {
+            "name": "a re-sorted query",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?a=1&b=2",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"br0S5GtjI-HP5DMjdVU8Tv475z9q0bmu\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:acf01ifX7KefJnfUjjQQivvB09a+AHtHk6yjvkYhmDo=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "invalid_signature"
+            ]
+        },
+        {
+            "name": "the clock skew edge",
+            "now": 1799999970,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"P1CsCOmT_lUoDMm6TdP0LO9Li78ouIZ_\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:yq5T68BQz0wivIsrWMG8/hn86ogvUFGYquX9nrw0m+M=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "accepted"
+            ]
+        },
+        {
+            "name": "not yet valid",
+            "now": 1799999969,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"5Jt4PabxF41zvsf3G_GFDWxWcXhwHyZ3\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:5OeI9Pv+9Tl1cKU9oXzYxST2Xfy1vovlLiaLWCV/D6I=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "not_yet_valid"
+            ]
+        },
+        {
+            "name": "the max age edge",
+            "now": 1800000330,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"ApPgsgmDFAx5-8YRSN6Ta4CsM47MSO4P\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:6NVxxlzsM1v/w7b5ZhZPNwAIGTsEgBibBfqvRAq0M9I=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "accepted"
+            ]
+        },
+        {
+            "name": "too old",
+            "now": 1800000331,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"NASN1I4YlTM30CN5tPTZk0CKYnpg6kZI\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:IydMABfR1uW2wSbnfZlAoGWicjYA1fAO7abBHibsBY4=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "too_old"
+            ]
+        },
+        {
+            "name": "the expiry edge",
+            "now": 1800000090,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;expires=1800000060;keyid=\"partner\";nonce=\"s1Ah8JYx_gJ-aojRhaBoztxtTtf9OTp-\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:kRcH+gRx/43cCLORUdaSx1AaXKO0lgvJBEmG9P34R5w=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "accepted"
+            ]
+        },
+        {
+            "name": "expired",
+            "now": 1800000091,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;expires=1800000060;keyid=\"partner\";nonce=\"s1Ah8JYx_gJ-aojRhaBoztxtTtf9OTp-\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:kRcH+gRx/43cCLORUdaSx1AaXKO0lgvJBEmG9P34R5w=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "expired"
+            ]
+        },
+        {
+            "name": "an algorithm the profile refuses",
+            "now": 1800000000,
+            "config": {
+                "signatures.profiles.default.algorithms": [
+                    "ed25519"
+                ]
+            },
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"mNW_j4UaTUpEpNVteTJwGtnVud8QoiQW\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:bow3utRU4EpkOVaEFL0Iuk3TaQCeed9eLwUtYLnNggU=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "algorithm_not_allowed"
+            ]
+        },
+        {
+            "name": "a tag mismatch",
+            "now": 1800000000,
+            "config": {
+                "signatures.profiles.default.tag": "app"
+            },
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"KjZVmYigIAMgn_SA5d7tvcYz94JgSe10\";tag=\"other\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:SO0c+4rN1/Hf5BVS9KqOYJYW0efMU4ncyf3dGLsYsR8=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "tag_mismatch"
+            ]
+        },
+        {
+            "name": "the tagged label",
+            "now": 1800000000,
+            "config": {
+                "signatures.profiles.default.tag": "app"
+            },
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=();created=1;keyid=\"x\", sig2=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"DKGvX5R1AdwWy1mtsgwqRiiYGOwiKOOk\";tag=\"app\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:AAAA:, sig2=:9O3KyLQZ8nPBjbsHJiSXBk92/vnUosanWhtJmpbJLXk=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "accepted"
+            ]
+        },
+        {
+            "name": "no label with the tag",
+            "now": 1800000000,
+            "config": {
+                "signatures.profiles.default.tag": "app"
+            },
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature",
+                        "sig1=:AAAA:, sig2=:9O3KyLQZ8nPBjbsHJiSXBk92/vnUosanWhtJmpbJLXk=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=();created=1;keyid=\"x\", sig2=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"DKGvX5R1AdwWy1mtsgwqRiiYGOwiKOOk\";tag=\"nope\""
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "ambiguous_signature"
+            ]
+        },
+        {
+            "name": "the configured label wins",
+            "now": 1800000000,
+            "config": {
+                "signatures.profiles.default.label": "sig1"
+            },
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=();created=1;keyid=\"x\", sig2=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"DKGvX5R1AdwWy1mtsgwqRiiYGOwiKOOk\";tag=\"app\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:AAAA:, sig2=:9O3KyLQZ8nPBjbsHJiSXBk92/vnUosanWhtJmpbJLXk=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "missing_parameter"
+            ]
+        },
+        {
+            "name": "a revoked key",
+            "now": 1800000000,
+            "config": {
+                "keys.revoked": "http:partner"
+            },
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"6qB5xAKXm1RkoKd6ST7kNqzjzBQxeE7n\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:SHS1ChGG+SBJ8TEiHXS2P1+TyoTqhWYI6PuML+SbNOU=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "revoked_key"
+            ]
+        },
+        {
+            "name": "the signing ring refused inbound",
+            "now": 1800000000,
+            "config": {
+                "signatures.profiles.default.ring": "partner"
+            },
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"mtioDCnzU1mUV7n79DIg2LaPUCQjeh9t\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:SDSr/KtYEzrLmvzlKIpwW3oURgRg97B2STX5km2Wa/0=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "unknown_key"
+            ]
+        },
+        {
+            "name": "the signing ring accepted inbound",
+            "now": 1800000000,
+            "config": {
+                "signatures.profiles.default.ring": "partner",
+                "signatures.profiles.default.accept_signing_keys": true
+            },
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"ngkb49Dmt1eJSWogmgxDhzf5tnhPW9hW\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:oL1bewi1VRhtNag1IWAykSyDBh8CySg+3hlFDoIImfo=:"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "accepted"
+            ]
+        },
+        {
+            "name": "a method override",
+            "now": 1800000000,
+            "config": {},
+            "request": {
+                "method": "POST",
+                "url": "https://api.example.com/events?b=2&a=1",
+                "headers": [
+                    [
+                        "host",
+                        "api.example.com"
+                    ],
+                    [
+                        "content-type",
+                        "application/json"
+                    ],
+                    [
+                        "content-digest",
+                        "sha-256=:SyK8cvJUjpfFIm/kucyzA7WL36V0kXeUtzeuDYdXuE0=:"
+                    ],
+                    [
+                        "signature-input",
+                        "sig1=(\"@method\" \"@authority\" \"@path\" \"@query\" \"content-digest\" \"content-type\");created=1800000000;keyid=\"partner\";nonce=\"JgAP9YXPv_AG58_1zJt1d4SdNyynVuAK\""
+                    ],
+                    [
+                        "signature",
+                        "sig1=:+fITH0AxgfRsp5/e9I0vrO3X0o+gLJmPI12/BkdJy20=:"
+                    ],
+                    [
+                        "x-http-method-override",
+                        "DELETE"
+                    ]
+                ],
+                "body": "{\"event\":\"paid\"}"
+            },
+            "verdicts": [
+                "malformed"
+            ]
+        }
+    ]
+}

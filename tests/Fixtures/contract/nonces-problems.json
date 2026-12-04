@@ -1,0 +1,156 @@
+{
+    "nonces": [
+        {
+            "nonce": "abc",
+            "digest": "ungWv48Bz-pBQUDeXa4iI7ADYaOWF3qctBD_YfIAFa0"
+        },
+        {
+            "nonce": "n0nce-with-dashes_and_underscores",
+            "digest": "kf4ICYc0bJCW_G39ehqqvSuK10uJ-Xywi-78I-NuRmE"
+        },
+        {
+            "nonce": "žluťoučký",
+            "digest": "694T5ipsfL7CUoZ9dxHTeuJSVi0_vKX1N-dKL5DwHms"
+        }
+    ],
+    "route_purposes": [
+        {
+            "route": "invoices.download",
+            "purpose": "url:invoices.download"
+        },
+        {
+            "route": "a b",
+            "purpose": "url:h.c8687a08aa5d6ed2044328fa6a697ab8e96dc34291e8c2034ae8c38e6fcc6d65"
+        },
+        {
+            "route": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+            "purpose": "url:rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+        }
+    ],
+    "nonce_scopes": [
+        {
+            "ring": "http",
+            "kid": "partner",
+            "scope": "http:1adc9e8b2176c7d3d30a63ea39b560537cd461ed"
+        },
+        {
+            "ring": "partners",
+            "kid": "acme-20261002-abc123",
+            "scope": "http:d85ba248abdbd2940788a2b3532d068a384c8064"
+        }
+    ],
+    "problems": [
+        {
+            "name": "signature",
+            "locale": "en",
+            "status": 401,
+            "content_type": "application/problem+json",
+            "retry_after": null,
+            "body": "{\"title\":\"Signature rejected\",\"status\":401,\"detail\":\"The request does not carry a valid HTTP message signature.\",\"code\":\"signature_rejected\"}"
+        },
+        {
+            "name": "signature",
+            "locale": "sk",
+            "status": 401,
+            "content_type": "application/problem+json",
+            "retry_after": null,
+            "body": "{\"title\":\"Podpis bol odmietnutý\",\"status\":401,\"detail\":\"Požiadavka nemá platný podpis HTTP správy.\",\"code\":\"signature_rejected\"}"
+        },
+        {
+            "name": "idempotency_key_missing",
+            "locale": "en",
+            "status": 400,
+            "content_type": "application/problem+json",
+            "retry_after": null,
+            "body": "{\"title\":\"Idempotency key required\",\"status\":400,\"detail\":\"This endpoint needs an Idempotency-Key header.\",\"code\":\"idempotency_key_missing\"}"
+        },
+        {
+            "name": "idempotency_key_missing",
+            "locale": "sk",
+            "status": 400,
+            "content_type": "application/problem+json",
+            "retry_after": null,
+            "body": "{\"title\":\"Chýba kľúč idempotencie\",\"status\":400,\"detail\":\"Tento endpoint vyžaduje hlavičku Idempotency-Key.\",\"code\":\"idempotency_key_missing\"}"
+        },
+        {
+            "name": "invalid_idempotency_key",
+            "locale": "en",
+            "status": 400,
+            "content_type": "application/problem+json",
+            "retry_after": null,
+            "body": "{\"title\":\"Invalid idempotency key\",\"status\":400,\"detail\":\"The Idempotency-Key header is not a valid key.\",\"code\":\"invalid_idempotency_key\"}"
+        },
+        {
+            "name": "invalid_idempotency_key",
+            "locale": "sk",
+            "status": 400,
+            "content_type": "application/problem+json",
+            "retry_after": null,
+            "body": "{\"title\":\"Neplatný kľúč idempotencie\",\"status\":400,\"detail\":\"Hlavička Idempotency-Key neobsahuje platný kľúč.\",\"code\":\"invalid_idempotency_key\"}"
+        },
+        {
+            "name": "idempotency_key_reused",
+            "locale": "en",
+            "status": 422,
+            "content_type": "application/problem+json",
+            "retry_after": null,
+            "body": "{\"title\":\"Idempotency key reused\",\"status\":422,\"detail\":\"This idempotency key was already used with a different request.\",\"code\":\"idempotency_key_reused\"}"
+        },
+        {
+            "name": "idempotency_key_reused",
+            "locale": "sk",
+            "status": 422,
+            "content_type": "application/problem+json",
+            "retry_after": null,
+            "body": "{\"title\":\"Kľúč idempotencie už bol použitý\",\"status\":422,\"detail\":\"Tento kľúč idempotencie už bol použitý s inou požiadavkou.\",\"code\":\"idempotency_key_reused\"}"
+        },
+        {
+            "name": "idempotency_request_in_progress",
+            "locale": "en",
+            "status": 409,
+            "content_type": "application/problem+json",
+            "retry_after": "7",
+            "body": "{\"title\":\"Request in progress\",\"status\":409,\"detail\":\"A request with this idempotency key is still being processed. Retry later.\",\"code\":\"idempotency_request_in_progress\"}"
+        },
+        {
+            "name": "idempotency_request_in_progress",
+            "locale": "sk",
+            "status": 409,
+            "content_type": "application/problem+json",
+            "retry_after": "7",
+            "body": "{\"title\":\"Požiadavka sa spracúva\",\"status\":409,\"detail\":\"Požiadavka s týmto kľúčom idempotencie sa ešte spracúva. Skúste to neskôr.\",\"code\":\"idempotency_request_in_progress\"}"
+        },
+        {
+            "name": "idempotent_response_unavailable",
+            "locale": "en",
+            "status": 409,
+            "content_type": "application/problem+json",
+            "retry_after": null,
+            "body": "{\"title\":\"Response unavailable\",\"status\":409,\"detail\":\"A request with this idempotency key completed, but its response cannot be replayed.\",\"code\":\"idempotent_response_unavailable\"}"
+        },
+        {
+            "name": "idempotent_response_unavailable",
+            "locale": "sk",
+            "status": 409,
+            "content_type": "application/problem+json",
+            "retry_after": null,
+            "body": "{\"title\":\"Odpoveď nie je k dispozícii\",\"status\":409,\"detail\":\"Požiadavka s týmto kľúčom idempotencie bola dokončená, jej odpoveď však nemožno zopakovať.\",\"code\":\"idempotent_response_unavailable\"}"
+        },
+        {
+            "name": "nonce_rejected",
+            "locale": "en",
+            "status": 403,
+            "content_type": "application/problem+json",
+            "retry_after": null,
+            "body": "{\"title\":\"Link not valid\",\"status\":403,\"detail\":\"This link or one-time token is invalid, expired or already used.\",\"code\":\"nonce_rejected\"}"
+        },
+        {
+            "name": "nonce_rejected",
+            "locale": "sk",
+            "status": 403,
+            "content_type": "application/problem+json",
+            "retry_after": null,
+            "body": "{\"title\":\"Neplatný odkaz\",\"status\":403,\"detail\":\"Tento odkaz alebo jednorazový token je neplatný, expirovaný alebo už bol použitý.\",\"code\":\"nonce_rejected\"}"
+        }
+    ]
+}

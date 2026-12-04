@@ -1,0 +1,93 @@
+{
+    "note": "Idempotency digests and stored responses as PHP computes them; vault payloads sealed under app_key (random nonces) for scope user:web:7, key digest digest-1, store database.",
+    "app_key": "base64:ISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0A=",
+    "keys": [
+        {
+            "scope": "user:web:7",
+            "route": "orders.store",
+            "key_base64": "b3JkZXItMjAyNi0wMDAxLWFiY2RlZg==",
+            "digest": "pz2SUznWOsRY8uYdWNPf7RjyvGupXwDocmRDLdXhh_U"
+        },
+        {
+            "scope": "sig:http:partner",
+            "route": "POST orders",
+            "key_base64": "a3h4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHg=",
+            "digest": "GEwMNWn4rBVNyJADKsntVLjQbtnk4qCIvm4kB1imzxQ"
+        },
+        {
+            "scope": "ip:203.0.113.9",
+            "route": "POST /bin",
+            "key_base64": "/y1iaW5hcnkta2V5LWJ5dGVzLW9r",
+            "digest": "OH3ocBqca55wCNp82eVtIoCvT2d3epSOyf4aq6ZgbG4"
+        }
+    ],
+    "requests": [
+        {
+            "method": "POST",
+            "path": "/orders",
+            "query": "",
+            "content_type": "application/json",
+            "body_base64": "eyJza3UiOiJBLTEiLCJxdHkiOjJ9",
+            "fingerprint": "iO8IyeCfpvE91eOB5CESltf-Y5QgHGAxZRP-V_RGhvw"
+        },
+        {
+            "method": "PATCH",
+            "path": "/orders/7",
+            "query": "expand=lines&x=%20y",
+            "content_type": "application/json; charset=utf-8",
+            "body_base64": "e30=",
+            "fingerprint": "eAaa10KUzGD2wnqmf01BrrbS7WEEEEvuT15e6rQwbsc"
+        },
+        {
+            "method": "POST",
+            "path": "/upload",
+            "query": "",
+            "content_type": "",
+            "body_base64": "",
+            "fingerprint": "XeUfR6Wc176sUb-09XPK-hmq01rJkkKtnlWfCQavrl4"
+        },
+        {
+            "method": "POST",
+            "path": "/bin",
+            "query": "q",
+            "content_type": "application/octet-stream",
+            "body_base64": "//4AcmF3",
+            "fingerprint": "4FnHbHyS_6tuDkkCbhr0ycS0FGCjfUiol2KNd62X1n4"
+        },
+        {
+            "method": "POST",
+            "path": "/ünïcode/päth",
+            "query": "a=ü",
+            "content_type": "text/plain",
+            "body_base64": "xb5sdcWlb3XEjWvDvSBrxa/FiA==",
+            "fingerprint": "ZguBJYlg8syqlJ_cFtIWMUhvjXGsEfaIjnQ7QRYCoQw"
+        }
+    ],
+    "call": [
+        {
+            "fingerprint": null,
+            "digest": "gLvThcjq1PB6-LKP2BIIJ5c04Ke3HkinehXiiUIoEyk"
+        },
+        {
+            "fingerprint": "charge:42",
+            "digest": "Clsq6GdGv6hq2PZ3odcqI-zQFw3eT30xlKy01Yfz-HY"
+        }
+    ],
+    "snapshots": [
+        {
+            "status": 201,
+            "json": "{\"v\":1,\"status\":201,\"headers\":{\"content-type\":[\"application/json\"],\"location\":[\"/orders/7\"]},\"header_encoding\":\"utf8\",\"encoding\":\"utf8\",\"body\":\"{\\\"id\\\":7,\\\"name\\\":\\\"Ž\\\"}\"}",
+            "vault": "sentinel:aes-256-gcm:zQ75CoDALCCmZWqpeBsllwg4RrOvd_BSfSeOJKmM5CfKRXYBXk-A0yylAOJQs1ARmy-hQk21lMSC5nWPB4Fxkgwd7jGgiHMjce7APK4PmD07UeR7-ibHX3YCTelDA3bRafIjus7y20wANnCmKzygyRNGTLQ0tTWHNgRu5YrwA3AAbp1dc3iUQCOQ6d1ZA_WtDjgrDo6UldvQF2xhKWZpKZONjMKT7c2Pjfg7nEhseTXcBmyvjsYIYGm_1k8Xyo4V3_OQiWM4vcA"
+        },
+        {
+            "status": 200,
+            "json": "{\"v\":1,\"status\":200,\"headers\":{\"etag\":[\"Iv8i\"]},\"header_encoding\":\"base64\",\"encoding\":\"utf8\",\"body\":\"\\u0000\\u0001binary\"}",
+            "vault": "sentinel:aes-256-gcm:RCzqF6CIj75Mv6R_61DffzjHRCDyVFr6o2KUQicL5hxyepl-hrutVfYWB-lrD5YGC-9e7v-fGWPgJ4kCfQqgg3q5YhfjEZf94ZrcbRBbYkHs5nfxW0U5GWiaMpLZpgCdAtCGmJzh8uMD0NG49TECJKunCfnDYuDfaIF_r3Mw_MaeJZNyEirN-nUB6cGEnSD5kg8isGY"
+        },
+        {
+            "status": 200,
+            "json": "{\"v\":1,\"status\":200,\"headers\":[],\"header_encoding\":\"utf8\",\"encoding\":\"utf8\",\"body\":\"{\\\"ok\\\":true,\\\"total\\\":10.0,\\\"path\\\":\\\"/a/b\\\",\\\"name\\\":\\\"Ž\\\"}\"}",
+            "vault": "sentinel:aes-256-gcm:oWLzMS6xFI3rT8ocPr53l9nL6bJXTRMaa_HhCfp03ZhHAP_NwjzXk280xgdUKUza9HWwScsouoRUKXiy64dJK-aVSO5oL2RAWdneedwK90PXBmkSYlE6M4fBLpsnMTNC58LcSl5A30bYYEsB4XfvKIaBdGvbWUcJd5XOTzpe04j-pJkXyS07VZmdh3CceiniMn5MY3em4jNTkK4QeVlbDnzQT5W1Yiw0R-ZKHUbkEBQ"
+        }
+    ]
+}

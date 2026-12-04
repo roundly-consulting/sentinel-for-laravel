@@ -1,0 +1,74 @@
+{
+    "note": "Key envelopes sentinel.key/2 sealed by PHP under app_key (AES-256-GCM, random nonces): the Rust twin must open them. storage = raw StorageCipher payloads.",
+    "app_key": "base64:ISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0A=",
+    "rows": [
+        {
+            "ring": "default",
+            "kid": "default-20261002-abc123",
+            "algorithm": "hmac-sha256",
+            "status": "active",
+            "activates_at": "2026-10-02 18:30:00.123456",
+            "signs_until": null,
+            "verifies_until": null,
+            "revoked_at": null,
+            "owner_type": null,
+            "owner_id": null,
+            "label": null,
+            "material": "base64:Q9vPH0I3/H2UEjPQ+nvTPvntEm5CGtphO3tWL7Ev8/Y=",
+            "public": null,
+            "associated_data": "{\"activates_at\":\"2026-10-02T18:30:00.123456Z\",\"alg\":\"hmac-sha256\",\"kid\":\"default-20261002-abc123\",\"label\":null,\"owner\":null,\"revoked_at\":null,\"ring\":\"default\",\"signs_until\":null,\"status\":\"active\",\"v\":\"sentinel.key/2\",\"verifies_until\":null}",
+            "plaintext": "{\"activates_at\":\"2026-10-02T18:30:00.123456Z\",\"alg\":\"hmac-sha256\",\"kid\":\"default-20261002-abc123\",\"label\":null,\"material\":\"base64:Q9vPH0I3/H2UEjPQ+nvTPvntEm5CGtphO3tWL7Ev8/Y=\",\"owner\":null,\"public\":null,\"revoked_at\":null,\"ring\":\"default\",\"signs_until\":null,\"status\":\"active\",\"v\":\"sentinel.key/2\",\"verifies_until\":null}",
+            "envelope": "sentinel:aes-256-gcm:gKRvEwRdzbyKNBogr2n5KKet_O-IuBNLeVeE7cqcyhS_cMknoqHdc5loygR-uk3Que2le_ttmzCZpEwNBpTzZX2kymMv7H1pa9w3u1QV30Rz0oX0a4O3FoXBNXOhqBvzI2nOXclm8uHM1SNGsvzoW8-F9_qYwVeomJanyPALDv8T-_kxMqUqAn3osfDovkFCMXpP9_sOoEWz937s3ee3eAobb8utHD-YN_uU1nZ2R-X5EkJuXe2tDNLJeeMTenv95uiglE73a_nPWH0GujwiaZ75Cq9batqa9fIA0D9rzZcgcxN3pwPnMF2o0lSK2K5J7XqUF-5DoA0caUBanYdWeXVJYzzaU726Uy07xbAWEAT5whIV7pDt4QAFrV5J4XuL9Ly6wXffL-lEL-xc1NajRaCXjQP1CY0j2NgITDTvDffY5-b8DmH4pxsa9qfQkTsb_g90q1KD6f7ncA"
+        },
+        {
+            "ring": "http",
+            "kid": "partner-ed",
+            "algorithm": "ed25519",
+            "status": "verify_only",
+            "activates_at": "2026-10-02 18:30:00.123456",
+            "signs_until": "2026-11-01 10:00:00.000000",
+            "verifies_until": null,
+            "revoked_at": "2026-12-01 10:00:00.000000",
+            "owner_type": "App\\Models\\Partner",
+            "owner_id": "7",
+            "label": "Acme partner",
+            "material": "base64:dtsKmWUtkGj1rvqFb9rJiPKxTYjcu/gwVJLANBx1pMUSoQXeLm7Blwu1t2tkWmnT89Mm7UUZAjkgXF6Q3pqnBQ==",
+            "public": "base64:EqEF3i5uwZcLtbdrZFpp0/PTJu1FGQI5IFxekN6apwU=",
+            "associated_data": "{\"activates_at\":\"2026-10-02T18:30:00.123456Z\",\"alg\":\"ed25519\",\"kid\":\"partner-ed\",\"label\":\"Acme partner\",\"owner\":\"App\\\\Models\\\\Partner:7\",\"revoked_at\":\"2026-12-01T10:00:00.000000Z\",\"ring\":\"http\",\"signs_until\":\"2026-11-01T10:00:00.000000Z\",\"status\":\"verify_only\",\"v\":\"sentinel.key/2\",\"verifies_until\":null}",
+            "plaintext": "{\"activates_at\":\"2026-10-02T18:30:00.123456Z\",\"alg\":\"ed25519\",\"kid\":\"partner-ed\",\"label\":\"Acme partner\",\"material\":\"base64:dtsKmWUtkGj1rvqFb9rJiPKxTYjcu/gwVJLANBx1pMUSoQXeLm7Blwu1t2tkWmnT89Mm7UUZAjkgXF6Q3pqnBQ==\",\"owner\":\"App\\\\Models\\\\Partner:7\",\"public\":\"base64:EqEF3i5uwZcLtbdrZFpp0/PTJu1FGQI5IFxekN6apwU=\",\"revoked_at\":\"2026-12-01T10:00:00.000000Z\",\"ring\":\"http\",\"signs_until\":\"2026-11-01T10:00:00.000000Z\",\"status\":\"verify_only\",\"v\":\"sentinel.key/2\",\"verifies_until\":null}",
+            "envelope": "sentinel:aes-256-gcm:g0UAh12u0a3ITuezQ5Q6owMZg47jAorekzNTyJKoP495_pbftLT9VjtCG4g-k1jo-VAAQ5pkMaqdi2hRW2Nm6zRaCCp4KLr8hbxlj86rbyApt5gLMB-lPN0Of_7GBbZJWHOl4ExoIL2VwMzVwNg-x_JO8Csn_R56UvSEI2h5KM6-ymCBZ4nGx6Hr6V-qHXg3JAdhbjauoazXK2sNlrH-zhOFA4Hl-z0oPTy6vKMMsGL948O2_vcFO7Bpq9shnk1GwrQ5H3OP-DUVSqjksbTustnhKGx7qn3V1fWjBOd0q_ZaXS5C1QXW0zipDeVtb4vCMu54nAoE_M0EANE7RV4Hvz1KAW4wM0mhS2xjBlcMWLfveTS2zvbCXgl1neoqwwFOmJHBvAFzrrSg91-czkM7wMZmO4FP6Cvut4GzY4iWwVeohXyP1hfLb0Ga_pcHidE1TYzApaKY3U_Ii2fHl7TeADVEQe9_a4y7E4NvY1Ctc3-5y540TCsGuz3HjRcMcZjTTIu7rHCXtdOy-vh88mUlDRmGNo--3TG7ymWrJu-liPZvAqWsRtPWNzd6uU13LAe9KmgyrFU3zLX8p_LuPc9JBbSswxK02aYIaktlehEmMq4jq0FKOC0JvXT6LPBjJTd4y4IxLASr1ymWNXnDNgd7nfwVzGmKji9o"
+        },
+        {
+            "ring": "logs",
+            "kid": "revoked-key",
+            "algorithm": "hmac-sha512",
+            "status": "revoked",
+            "activates_at": "2026-10-02 18:30:00.123456",
+            "signs_until": null,
+            "verifies_until": null,
+            "revoked_at": "2026-12-02 03:04:05.678901",
+            "owner_type": null,
+            "owner_id": null,
+            "label": null,
+            "material": "base64:QkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQg==",
+            "public": null,
+            "associated_data": "{\"activates_at\":\"2026-10-02T18:30:00.123456Z\",\"alg\":\"hmac-sha512\",\"kid\":\"revoked-key\",\"label\":null,\"owner\":null,\"revoked_at\":\"2026-12-02T03:04:05.678901Z\",\"ring\":\"logs\",\"signs_until\":null,\"status\":\"revoked\",\"v\":\"sentinel.key/2\",\"verifies_until\":null}",
+            "plaintext": "{\"activates_at\":\"2026-10-02T18:30:00.123456Z\",\"alg\":\"hmac-sha512\",\"kid\":\"revoked-key\",\"label\":null,\"material\":\"base64:QkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQg==\",\"owner\":null,\"public\":null,\"revoked_at\":\"2026-12-02T03:04:05.678901Z\",\"ring\":\"logs\",\"signs_until\":null,\"status\":\"revoked\",\"v\":\"sentinel.key/2\",\"verifies_until\":null}",
+            "envelope": "sentinel:aes-256-gcm:7-JuQO-oLt9rejd0zb0h1f7NUoIC45brfGrt5zHFCpy3C5vb_tbw8bG9rixqau-Aw3xrJmE-QFiyiHUxEZ5vZoQB2n0701_hMlwPuaFEBnwBRMNNlvtgCMYJI3vX2LVJkBM8B6E-sB_vyK5E4icgoR2ZJnq-8o1meYdi7eYmq_AS3fa6D13NWIRenOIvCsufh6TvXUmqPVTZnJgtBm-6sxc4akmUO6kVf0GK5HMS5ooaxgAwMOO0Xuu9P9UMCclgaE-SH7voIvUOSoQzwUrS5zXBJryAU5iB4YL_PlUm5rHcmqVWMA1SV12n0UFsPschuJG1IYldjghKXcOJRqtEk6de-IFjudzTbqysVR8tyrf21Gnr4LBJOWkJQGN-RNXXYUd-iGvavjD7tAJ-CZwjHJVKhyzPZfqE5wySVr40H5jXOnYMuWbBuvWfx6mnXNStP3O97xx8R_h9VIqqEZo0XYnDNx6727BxFNuV0fJowWPhIuDSuXtJLtlybzrnE-nNSz4eVSisBR7cOSiJGgUXlhE"
+        }
+    ],
+    "storage": [
+        {
+            "purpose": "key-envelope",
+            "plaintext": "hello",
+            "associated_data": "ad",
+            "payload": "sentinel:aes-256-gcm:ILaHLYcuRohJfUTaGOn7lVXV6mHzTfLfbkdpmjBlC5Ef"
+        },
+        {
+            "purpose": "idempotent-response",
+            "plaintext": "{\"v\":1}",
+            "associated_data": "",
+            "payload": "sentinel:aes-256-gcm:k3hpihONr8S0i8_Csb2Wxc1cmFdYhkmLgR1LtBXMG9Vp8nY"
+        }
+    ]
+}
