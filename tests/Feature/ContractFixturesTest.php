@@ -11,11 +11,16 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Psr\Http\Message\RequestInterface;
+use RoundlyConsulting\Sentinel\Canonical\Jcs;
+use RoundlyConsulting\Sentinel\Canonical\JcsNumber;
+use RoundlyConsulting\Sentinel\Canonical\Normalizer;
 use RoundlyConsulting\Sentinel\DataTransferObjects\IdempotentRequest;
 use RoundlyConsulting\Sentinel\DataTransferObjects\SigningOptions;
+use RoundlyConsulting\Sentinel\Definition\SealType;
 use RoundlyConsulting\Sentinel\Enums\Algorithm;
 use RoundlyConsulting\Sentinel\Enums\DigestAlgorithm;
 use RoundlyConsulting\Sentinel\Enums\SignatureRejection;
+use RoundlyConsulting\Sentinel\Exceptions\CanonicalizationException;
 use RoundlyConsulting\Sentinel\Exceptions\HttpSignatureException;
 use RoundlyConsulting\Sentinel\Exceptions\IdempotencyKeyMissingException;
 use RoundlyConsulting\Sentinel\Exceptions\IdempotencyKeyReusedException;
@@ -536,4 +541,113 @@ it('matches the nonces and problems contract fixture', function (): void {
         ],
         'problems' => $problems,
     ]));
+});
+
+/** A canonical-values input: its kind and a JSON-safe value (floats as big-endian IEEE-754 hex). */
+function sentinelContractRaw(string $kind, mixed $value): mixed
+{
+    return match ($kind) {
+        'string', 'int', 'bool' => $value,
+        'null' => null,
+        'float' => unpack('E', (string) hex2bin((string) $value))[1],
+        'bytes' => base64_decode((string) $value, true),
+        'datetime' => CarbonImmutable::parse((string) $value),
+        'array' => json_decode((string) $value, true, 512, JSON_THROW_ON_ERROR),
+    };
+}
+
+/** @return array<string, string|null> */
+function sentinelContractOutcome(callable $run): array
+{
+    try {
+        return $run();
+    } catch (CanonicalizationException $exception) {
+        return ['error' => $exception->reason()];
+    }
+}
+
+it('matches the canonical values contract fixture', function (): void {
+    $hex = static fn (float $value): string => bin2hex(pack('E', $value));
+    $cases = [
+        ['str', 'null', null], ['dec:2', 'null', null], ['auto', 'null', null], ['plain', 'null', null],
+        ['auto', 'string', ''], ['auto', 'string', '0'], ['auto', 'int', 0], ['auto', 'bool', false],
+        ['str', 'string', 'Žluť'], ['str', 'bytes', '/w=='], ['str', 'int', 5],
+        ['int', 'int', 5], ['int', 'int', -5], ['int', 'string', '-0'], ['int', 'string', '+007'], ['int', 'string', '-007'],
+        ['int', 'string', '000'], ['int', 'string', '123456789012345678901234567890'],
+        ['int', 'string', '1.0'], ['int', 'string', '1e3'], ['int', 'string', ' 1'], ['int', 'float', $hex(1.5)],
+        ['int', 'bool', true], ['int', 'string', 'x'], ['int', 'string', ''],
+        ['dec:2', 'float', $hex(10.5)], ['dec:2', 'string', '10.50'], ['dec:2', 'string', '10.500'], ['dec:2', 'string', '10.5'],
+        ['dec:2', 'int', 5], ['dec:2', 'string', '-0.00'], ['dec:2', 'float', $hex(-0.0)], ['dec:2', 'string', '007.10'],
+        ['dec:1', 'string', '+3.1'], ['dec:0', 'string', '5'], ['dec:0', 'string', '5.000'], ['dec:4', 'string', '-0.0001'],
+        ['dec:2', 'string', '123456789012345678901234567890.12'], ['dec:7', 'float', $hex(1.0E-7)], ['dec:2', 'float', $hex(12345678.5)],
+        ['dec:2', 'string', '10.505'], ['dec:0', 'string', '5.1'], ['dec:2', 'float', $hex(0.1 + 0.2)], ['dec:2', 'string', '1e3'],
+        ['dec:2', 'string', 'NaN'], ['dec:2', 'float', $hex(NAN)], ['dec:2', 'float', $hex(INF)], ['dec:2', 'bool', true], ['dec:2', 'string', '.5'],
+        ['flt:3', 'float', $hex(3.14159)], ['flt:0', 'float', $hex(2.5)], ['flt:0', 'float', $hex(3.5)], ['flt:2', 'string', '2.675'],
+        ['flt:2', 'string', '2.665'], ['flt:2', 'string', '2.6651'], ['flt:0', 'float', $hex(-0.4)], ['flt:0', 'float', $hex(-2.5)],
+        ['flt:9', 'float', $hex(1e-7)], ['flt:9', 'string', '1e-7'], ['flt:3', 'string', '999.9995'], ['flt:0', 'string', '.5'],
+        ['flt:1', 'string', '5.'], ['flt:2', 'int', 7], ['flt:1', 'string', '+1.25'],
+        ['flt:2', 'string', 'abc'], ['flt:2', 'string', 'NaN'], ['flt:2', 'string', 'Infinity'], ['flt:2', 'float', $hex(NAN)],
+        ['flt:2', 'float', $hex(INF)], ['flt:2', 'bool', false], ['flt:2', 'string', ' 1'],
+        ['bool', 'bool', true], ['bool', 'bool', false], ['bool', 'int', 1], ['bool', 'int', 0], ['bool', 'string', '1'],
+        ['bool', 'string', '0'], ['bool', 'string', 't'], ['bool', 'string', 'T'], ['bool', 'string', 'TRUE'], ['bool', 'string', 'true'],
+        ['bool', 'int', 2], ['bool', 'string', 'yes'], ['bool', 'string', 'on'], ['bool', 'float', $hex(1.0)], ['bool', 'string', ''],
+        ['bool', 'string', 'f'], ['bool', 'string', 'F'], ['bool', 'string', 'false'], ['bool', 'string', 'FALSE'],
+        ['dt', 'string', '2026-10-02 18:30:00'], ['dt', 'string', '2026-10-02 18:30:00.5'], ['dt', 'string', '2026-10-02 18:30:00.123456'],
+        ['dt', 'string', '2026-10-02T18:30:00'], ['dt', 'string', '2026-10-02 18:30:00Z'], ['dt', 'string', '2026-10-02 20:30:00+02'],
+        ['dt', 'string', '2026-10-02 14:30:00.25-04'], ['dt', 'string', '2026-10-03 00:00:00+05:30'],
+        ['dt', 'string', '1899-12-31 23:59:59+01:39:49'], ['dt', 'string', '2026-10-02 23:30:00-01:00'],
+        ['dt', 'datetime', '2026-10-02T14:30:00.000000-04:00'], ['auto', 'datetime', '2026-10-02T20:30:00.123456+02:00'],
+        ['dt', 'string', '2026-13-01 00:00:00'], ['dt', 'string', '2026-02-30 00:00:00'], ['dt', 'string', '2026-10-02'],
+        ['dt', 'string', 'infinity'], ['dt', 'string', '2026-10-02 24:00:00'], ['dt', 'string', '2026-10-02 18:30:00 BC'],
+        ['dt', 'string', '2026-10-02 18:30:60'], ['dt', 'int', 12345], ['dt', 'string', '2024-02-29 12:00:00'],
+        ['date', 'string', '2026-10-02'], ['date', 'string', '2026-10-02 00:00:00'], ['date', 'string', '2026-10-02T00:00:00.000000'],
+        ['date', 'string', '2026-10-02 10:00:00'], ['date', 'string', '2026-10-02 10:00:00.25'], ['date', 'string', '2026-10-02 12:00:00+02:00'],
+        ['date', 'datetime', '2026-10-01T22:00:00.000000+00:00'],
+        ['date', 'string', '2026-02-29'], ['date', 'string', 'x'], ['date', 'int', 20261002], ['date', 'string', '2026-10-02 24:00:00'],
+        ['date', 'string', '2026-02-30 10:00:00'],
+        ['json', 'string', '{"b": 1, "a": [1.0, 2]}'], ['json', 'string', '5'], ['json', 'array', '{"b":1,"a":2}'],
+        ['json', 'array', '[3,2.5]'], ['json', 'string', '[12345678901234567890123]'], ['json', 'string', '{"a":'],
+        ['json', 'string', '{"a":1,"a":2}'], ['json', 'string', '"\u00e9\ud83d\ude00"'], ['json', 'string', '[1e400]'],
+        ['auto', 'array', '{"b":1,"a":null}'], ['auto', 'float', $hex(1.5)], ['plain', 'string', 'x'], ['plain', 'int', 5],
+        ['bin', 'bytes', 'AP8='], ['bin', 'string', ''], ['bin', 'int', 5],
+    ];
+
+    $normalizer = new Normalizer;
+    $normalized = array_map(static fn (array $case): array => [
+        'tag' => $case[0],
+        'input' => ['kind' => $case[1], 'value' => $case[2]],
+        'result' => sentinelContractOutcome(static function () use ($normalizer, $case): array {
+            $field = $normalizer->normalize('a:col', SealType::tryFromTag($case[0]) ?? throw new LogicException($case[0]), sentinelContractRaw($case[1], $case[2]));
+
+            return ['tag' => $field->tag, 'value' => $field->value];
+        }),
+    ], $cases);
+
+    $doubles = ['0000000000000000', '8000000000000000', '0000000000000001', '8000000000000001', '7fefffffffffffff', 'ffefffffffffffff',
+        '4340000000000000', 'c340000000000000', '4430000000000000', '44b52d02c7e14af5', '44b52d02c7e14af6', '44b52d02c7e14af7',
+        '444b1ae4d6e2ef4e', '444b1ae4d6e2ef4f', '444b1ae4d6e2ef50', '3eb0c6f7a0b5ed8c', '3eb0c6f7a0b5ed8d', '41b3de4355555553',
+        '41b3de4355555554', '41b3de4355555555', '41b3de4355555556', '41b3de4355555557', 'becbf647612f3696', '43143ff3c1cb0959',
+        $hex(4.5), $hex(2e-3), $hex(1e-27), $hex(1e30), $hex(1e-7), $hex(0.000001), $hex(100.0), $hex(-1.5), $hex(0.1),
+        $hex(123456789.0), $hex(10.5), $hex(1e21), $hex(0.1 + 0.2), $hex(-123.25), $hex(NAN), $hex(INF), $hex(-INF)];
+    $numbers = array_map(static function (string $bits): array {
+        $value = unpack('E', (string) hex2bin($bits))[1];
+
+        return [
+            'bits' => $bits,
+            'format' => sentinelContractOutcome(static fn (): array => ['value' => JcsNumber::format($value)]),
+            'plain' => sentinelContractOutcome(static fn (): array => ['value' => JcsNumber::plain($value)]),
+        ];
+    }, $doubles);
+
+    $texts = ['{"b":2,"a":1,"c":{"z":[3,{"y":1,"x":2}],"é":"\u00e9"}}', '[1.0,-0,1e2,0.5e-3,"\u2028\u0000"]', '"\ud834\udd1e"',
+        '{"":1,"\u0080":2,"\ud83d\ude00":3,"\ufb33":4}', '[true,false,null,{}]', '{"a":1,"a":2}', '[1e400]', '[', '"\ud800"',
+        '[9223372036854775807,9223372036854775808,-9223372036854775808,-9223372036854775809,18446744073709551616]',
+        '{"k":[1, 2.50, -0.0, 1E-7]}', str_repeat('[', 63).str_repeat(']', 63), str_repeat('[', 64).str_repeat(']', 64),
+        str_repeat('[', 65).str_repeat(']', 65)];
+    $json = array_map(static fn (string $text): array => [
+        'input' => $text,
+        'result' => sentinelContractOutcome(static fn (): array => ['value' => Jcs::canonicalize($text)]),
+    ], $texts);
+
+    sentinelContract('canonical-values.json', sentinelContractJson(['normalize' => $normalized, 'numbers' => $numbers, 'jcs' => $json]));
 });

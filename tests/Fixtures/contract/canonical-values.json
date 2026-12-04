@@ -1,0 +1,1939 @@
+{
+    "normalize": [
+        {
+            "tag": "str",
+            "input": {
+                "kind": "null",
+                "value": null
+            },
+            "result": {
+                "tag": "str",
+                "value": null
+            }
+        },
+        {
+            "tag": "dec:2",
+            "input": {
+                "kind": "null",
+                "value": null
+            },
+            "result": {
+                "tag": "dec:2",
+                "value": null
+            }
+        },
+        {
+            "tag": "auto",
+            "input": {
+                "kind": "null",
+                "value": null
+            },
+            "result": {
+                "tag": "null",
+                "value": null
+            }
+        },
+        {
+            "tag": "plain",
+            "input": {
+                "kind": "null",
+                "value": null
+            },
+            "result": {
+                "tag": "null",
+                "value": null
+            }
+        },
+        {
+            "tag": "auto",
+            "input": {
+                "kind": "string",
+                "value": ""
+            },
+            "result": {
+                "tag": "str",
+                "value": ""
+            }
+        },
+        {
+            "tag": "auto",
+            "input": {
+                "kind": "string",
+                "value": "0"
+            },
+            "result": {
+                "tag": "str",
+                "value": "0"
+            }
+        },
+        {
+            "tag": "auto",
+            "input": {
+                "kind": "int",
+                "value": 0
+            },
+            "result": {
+                "tag": "int",
+                "value": "0"
+            }
+        },
+        {
+            "tag": "auto",
+            "input": {
+                "kind": "bool",
+                "value": false
+            },
+            "result": {
+                "tag": "bool",
+                "value": "0"
+            }
+        },
+        {
+            "tag": "str",
+            "input": {
+                "kind": "string",
+                "value": "Žluť"
+            },
+            "result": {
+                "tag": "str",
+                "value": "Žluť"
+            }
+        },
+        {
+            "tag": "str",
+            "input": {
+                "kind": "bytes",
+                "value": "/w=="
+            },
+            "result": {
+                "error": "invalid_utf8"
+            }
+        },
+        {
+            "tag": "str",
+            "input": {
+                "kind": "int",
+                "value": 5
+            },
+            "result": {
+                "error": "unsupported_type"
+            }
+        },
+        {
+            "tag": "int",
+            "input": {
+                "kind": "int",
+                "value": 5
+            },
+            "result": {
+                "tag": "int",
+                "value": "5"
+            }
+        },
+        {
+            "tag": "int",
+            "input": {
+                "kind": "int",
+                "value": -5
+            },
+            "result": {
+                "tag": "int",
+                "value": "-5"
+            }
+        },
+        {
+            "tag": "int",
+            "input": {
+                "kind": "string",
+                "value": "-0"
+            },
+            "result": {
+                "tag": "int",
+                "value": "0"
+            }
+        },
+        {
+            "tag": "int",
+            "input": {
+                "kind": "string",
+                "value": "+007"
+            },
+            "result": {
+                "tag": "int",
+                "value": "7"
+            }
+        },
+        {
+            "tag": "int",
+            "input": {
+                "kind": "string",
+                "value": "-007"
+            },
+            "result": {
+                "tag": "int",
+                "value": "-7"
+            }
+        },
+        {
+            "tag": "int",
+            "input": {
+                "kind": "string",
+                "value": "000"
+            },
+            "result": {
+                "tag": "int",
+                "value": "0"
+            }
+        },
+        {
+            "tag": "int",
+            "input": {
+                "kind": "string",
+                "value": "123456789012345678901234567890"
+            },
+            "result": {
+                "tag": "int",
+                "value": "123456789012345678901234567890"
+            }
+        },
+        {
+            "tag": "int",
+            "input": {
+                "kind": "string",
+                "value": "1.0"
+            },
+            "result": {
+                "error": "not_integer"
+            }
+        },
+        {
+            "tag": "int",
+            "input": {
+                "kind": "string",
+                "value": "1e3"
+            },
+            "result": {
+                "error": "not_integer"
+            }
+        },
+        {
+            "tag": "int",
+            "input": {
+                "kind": "string",
+                "value": " 1"
+            },
+            "result": {
+                "error": "not_integer"
+            }
+        },
+        {
+            "tag": "int",
+            "input": {
+                "kind": "float",
+                "value": "3ff8000000000000"
+            },
+            "result": {
+                "error": "not_integer"
+            }
+        },
+        {
+            "tag": "int",
+            "input": {
+                "kind": "bool",
+                "value": true
+            },
+            "result": {
+                "error": "not_integer"
+            }
+        },
+        {
+            "tag": "int",
+            "input": {
+                "kind": "string",
+                "value": "x"
+            },
+            "result": {
+                "error": "not_integer"
+            }
+        },
+        {
+            "tag": "int",
+            "input": {
+                "kind": "string",
+                "value": ""
+            },
+            "result": {
+                "error": "not_integer"
+            }
+        },
+        {
+            "tag": "dec:2",
+            "input": {
+                "kind": "float",
+                "value": "4025000000000000"
+            },
+            "result": {
+                "tag": "dec:2",
+                "value": "10.50"
+            }
+        },
+        {
+            "tag": "dec:2",
+            "input": {
+                "kind": "string",
+                "value": "10.50"
+            },
+            "result": {
+                "tag": "dec:2",
+                "value": "10.50"
+            }
+        },
+        {
+            "tag": "dec:2",
+            "input": {
+                "kind": "string",
+                "value": "10.500"
+            },
+            "result": {
+                "tag": "dec:2",
+                "value": "10.50"
+            }
+        },
+        {
+            "tag": "dec:2",
+            "input": {
+                "kind": "string",
+                "value": "10.5"
+            },
+            "result": {
+                "tag": "dec:2",
+                "value": "10.50"
+            }
+        },
+        {
+            "tag": "dec:2",
+            "input": {
+                "kind": "int",
+                "value": 5
+            },
+            "result": {
+                "tag": "dec:2",
+                "value": "5.00"
+            }
+        },
+        {
+            "tag": "dec:2",
+            "input": {
+                "kind": "string",
+                "value": "-0.00"
+            },
+            "result": {
+                "tag": "dec:2",
+                "value": "0.00"
+            }
+        },
+        {
+            "tag": "dec:2",
+            "input": {
+                "kind": "float",
+                "value": "8000000000000000"
+            },
+            "result": {
+                "tag": "dec:2",
+                "value": "0.00"
+            }
+        },
+        {
+            "tag": "dec:2",
+            "input": {
+                "kind": "string",
+                "value": "007.10"
+            },
+            "result": {
+                "tag": "dec:2",
+                "value": "7.10"
+            }
+        },
+        {
+            "tag": "dec:1",
+            "input": {
+                "kind": "string",
+                "value": "+3.1"
+            },
+            "result": {
+                "tag": "dec:1",
+                "value": "3.1"
+            }
+        },
+        {
+            "tag": "dec:0",
+            "input": {
+                "kind": "string",
+                "value": "5"
+            },
+            "result": {
+                "tag": "dec:0",
+                "value": "5"
+            }
+        },
+        {
+            "tag": "dec:0",
+            "input": {
+                "kind": "string",
+                "value": "5.000"
+            },
+            "result": {
+                "tag": "dec:0",
+                "value": "5"
+            }
+        },
+        {
+            "tag": "dec:4",
+            "input": {
+                "kind": "string",
+                "value": "-0.0001"
+            },
+            "result": {
+                "tag": "dec:4",
+                "value": "-0.0001"
+            }
+        },
+        {
+            "tag": "dec:2",
+            "input": {
+                "kind": "string",
+                "value": "123456789012345678901234567890.12"
+            },
+            "result": {
+                "tag": "dec:2",
+                "value": "123456789012345678901234567890.12"
+            }
+        },
+        {
+            "tag": "dec:7",
+            "input": {
+                "kind": "float",
+                "value": "3e7ad7f29abcaf48"
+            },
+            "result": {
+                "tag": "dec:7",
+                "value": "0.0000001"
+            }
+        },
+        {
+            "tag": "dec:2",
+            "input": {
+                "kind": "float",
+                "value": "41678c29d0000000"
+            },
+            "result": {
+                "tag": "dec:2",
+                "value": "12345678.50"
+            }
+        },
+        {
+            "tag": "dec:2",
+            "input": {
+                "kind": "string",
+                "value": "10.505"
+            },
+            "result": {
+                "error": "not_representable"
+            }
+        },
+        {
+            "tag": "dec:0",
+            "input": {
+                "kind": "string",
+                "value": "5.1"
+            },
+            "result": {
+                "error": "not_representable"
+            }
+        },
+        {
+            "tag": "dec:2",
+            "input": {
+                "kind": "float",
+                "value": "3fd3333333333334"
+            },
+            "result": {
+                "error": "not_representable"
+            }
+        },
+        {
+            "tag": "dec:2",
+            "input": {
+                "kind": "string",
+                "value": "1e3"
+            },
+            "result": {
+                "error": "not_representable"
+            }
+        },
+        {
+            "tag": "dec:2",
+            "input": {
+                "kind": "string",
+                "value": "NaN"
+            },
+            "result": {
+                "error": "not_representable"
+            }
+        },
+        {
+            "tag": "dec:2",
+            "input": {
+                "kind": "float",
+                "value": "7ff8000000000000"
+            },
+            "result": {
+                "error": "not_representable"
+            }
+        },
+        {
+            "tag": "dec:2",
+            "input": {
+                "kind": "float",
+                "value": "7ff0000000000000"
+            },
+            "result": {
+                "error": "not_representable"
+            }
+        },
+        {
+            "tag": "dec:2",
+            "input": {
+                "kind": "bool",
+                "value": true
+            },
+            "result": {
+                "error": "not_representable"
+            }
+        },
+        {
+            "tag": "dec:2",
+            "input": {
+                "kind": "string",
+                "value": ".5"
+            },
+            "result": {
+                "error": "not_representable"
+            }
+        },
+        {
+            "tag": "flt:3",
+            "input": {
+                "kind": "float",
+                "value": "400921f9f01b866e"
+            },
+            "result": {
+                "tag": "flt:3",
+                "value": "3.142"
+            }
+        },
+        {
+            "tag": "flt:0",
+            "input": {
+                "kind": "float",
+                "value": "4004000000000000"
+            },
+            "result": {
+                "tag": "flt:0",
+                "value": "2"
+            }
+        },
+        {
+            "tag": "flt:0",
+            "input": {
+                "kind": "float",
+                "value": "400c000000000000"
+            },
+            "result": {
+                "tag": "flt:0",
+                "value": "4"
+            }
+        },
+        {
+            "tag": "flt:2",
+            "input": {
+                "kind": "string",
+                "value": "2.675"
+            },
+            "result": {
+                "tag": "flt:2",
+                "value": "2.68"
+            }
+        },
+        {
+            "tag": "flt:2",
+            "input": {
+                "kind": "string",
+                "value": "2.665"
+            },
+            "result": {
+                "tag": "flt:2",
+                "value": "2.66"
+            }
+        },
+        {
+            "tag": "flt:2",
+            "input": {
+                "kind": "string",
+                "value": "2.6651"
+            },
+            "result": {
+                "tag": "flt:2",
+                "value": "2.67"
+            }
+        },
+        {
+            "tag": "flt:0",
+            "input": {
+                "kind": "float",
+                "value": "bfd999999999999a"
+            },
+            "result": {
+                "tag": "flt:0",
+                "value": "0"
+            }
+        },
+        {
+            "tag": "flt:0",
+            "input": {
+                "kind": "float",
+                "value": "c004000000000000"
+            },
+            "result": {
+                "tag": "flt:0",
+                "value": "-2"
+            }
+        },
+        {
+            "tag": "flt:9",
+            "input": {
+                "kind": "float",
+                "value": "3e7ad7f29abcaf48"
+            },
+            "result": {
+                "tag": "flt:9",
+                "value": "0.000000100"
+            }
+        },
+        {
+            "tag": "flt:9",
+            "input": {
+                "kind": "string",
+                "value": "1e-7"
+            },
+            "result": {
+                "tag": "flt:9",
+                "value": "0.000000100"
+            }
+        },
+        {
+            "tag": "flt:3",
+            "input": {
+                "kind": "string",
+                "value": "999.9995"
+            },
+            "result": {
+                "tag": "flt:3",
+                "value": "1000.000"
+            }
+        },
+        {
+            "tag": "flt:0",
+            "input": {
+                "kind": "string",
+                "value": ".5"
+            },
+            "result": {
+                "tag": "flt:0",
+                "value": "0"
+            }
+        },
+        {
+            "tag": "flt:1",
+            "input": {
+                "kind": "string",
+                "value": "5."
+            },
+            "result": {
+                "tag": "flt:1",
+                "value": "5.0"
+            }
+        },
+        {
+            "tag": "flt:2",
+            "input": {
+                "kind": "int",
+                "value": 7
+            },
+            "result": {
+                "tag": "flt:2",
+                "value": "7.00"
+            }
+        },
+        {
+            "tag": "flt:1",
+            "input": {
+                "kind": "string",
+                "value": "+1.25"
+            },
+            "result": {
+                "tag": "flt:1",
+                "value": "1.2"
+            }
+        },
+        {
+            "tag": "flt:2",
+            "input": {
+                "kind": "string",
+                "value": "abc"
+            },
+            "result": {
+                "error": "not_representable"
+            }
+        },
+        {
+            "tag": "flt:2",
+            "input": {
+                "kind": "string",
+                "value": "NaN"
+            },
+            "result": {
+                "error": "not_representable"
+            }
+        },
+        {
+            "tag": "flt:2",
+            "input": {
+                "kind": "string",
+                "value": "Infinity"
+            },
+            "result": {
+                "error": "not_representable"
+            }
+        },
+        {
+            "tag": "flt:2",
+            "input": {
+                "kind": "float",
+                "value": "7ff8000000000000"
+            },
+            "result": {
+                "error": "not_representable"
+            }
+        },
+        {
+            "tag": "flt:2",
+            "input": {
+                "kind": "float",
+                "value": "7ff0000000000000"
+            },
+            "result": {
+                "error": "not_representable"
+            }
+        },
+        {
+            "tag": "flt:2",
+            "input": {
+                "kind": "bool",
+                "value": false
+            },
+            "result": {
+                "error": "not_representable"
+            }
+        },
+        {
+            "tag": "flt:2",
+            "input": {
+                "kind": "string",
+                "value": " 1"
+            },
+            "result": {
+                "error": "not_representable"
+            }
+        },
+        {
+            "tag": "bool",
+            "input": {
+                "kind": "bool",
+                "value": true
+            },
+            "result": {
+                "tag": "bool",
+                "value": "1"
+            }
+        },
+        {
+            "tag": "bool",
+            "input": {
+                "kind": "bool",
+                "value": false
+            },
+            "result": {
+                "tag": "bool",
+                "value": "0"
+            }
+        },
+        {
+            "tag": "bool",
+            "input": {
+                "kind": "int",
+                "value": 1
+            },
+            "result": {
+                "tag": "bool",
+                "value": "1"
+            }
+        },
+        {
+            "tag": "bool",
+            "input": {
+                "kind": "int",
+                "value": 0
+            },
+            "result": {
+                "tag": "bool",
+                "value": "0"
+            }
+        },
+        {
+            "tag": "bool",
+            "input": {
+                "kind": "string",
+                "value": "1"
+            },
+            "result": {
+                "tag": "bool",
+                "value": "1"
+            }
+        },
+        {
+            "tag": "bool",
+            "input": {
+                "kind": "string",
+                "value": "0"
+            },
+            "result": {
+                "tag": "bool",
+                "value": "0"
+            }
+        },
+        {
+            "tag": "bool",
+            "input": {
+                "kind": "string",
+                "value": "t"
+            },
+            "result": {
+                "tag": "bool",
+                "value": "1"
+            }
+        },
+        {
+            "tag": "bool",
+            "input": {
+                "kind": "string",
+                "value": "T"
+            },
+            "result": {
+                "tag": "bool",
+                "value": "1"
+            }
+        },
+        {
+            "tag": "bool",
+            "input": {
+                "kind": "string",
+                "value": "TRUE"
+            },
+            "result": {
+                "tag": "bool",
+                "value": "1"
+            }
+        },
+        {
+            "tag": "bool",
+            "input": {
+                "kind": "string",
+                "value": "true"
+            },
+            "result": {
+                "tag": "bool",
+                "value": "1"
+            }
+        },
+        {
+            "tag": "bool",
+            "input": {
+                "kind": "int",
+                "value": 2
+            },
+            "result": {
+                "error": "not_boolean"
+            }
+        },
+        {
+            "tag": "bool",
+            "input": {
+                "kind": "string",
+                "value": "yes"
+            },
+            "result": {
+                "error": "not_boolean"
+            }
+        },
+        {
+            "tag": "bool",
+            "input": {
+                "kind": "string",
+                "value": "on"
+            },
+            "result": {
+                "error": "not_boolean"
+            }
+        },
+        {
+            "tag": "bool",
+            "input": {
+                "kind": "float",
+                "value": "3ff0000000000000"
+            },
+            "result": {
+                "error": "not_boolean"
+            }
+        },
+        {
+            "tag": "bool",
+            "input": {
+                "kind": "string",
+                "value": ""
+            },
+            "result": {
+                "error": "not_boolean"
+            }
+        },
+        {
+            "tag": "bool",
+            "input": {
+                "kind": "string",
+                "value": "f"
+            },
+            "result": {
+                "error": "not_boolean"
+            }
+        },
+        {
+            "tag": "bool",
+            "input": {
+                "kind": "string",
+                "value": "F"
+            },
+            "result": {
+                "error": "not_boolean"
+            }
+        },
+        {
+            "tag": "bool",
+            "input": {
+                "kind": "string",
+                "value": "false"
+            },
+            "result": {
+                "error": "not_boolean"
+            }
+        },
+        {
+            "tag": "bool",
+            "input": {
+                "kind": "string",
+                "value": "FALSE"
+            },
+            "result": {
+                "error": "not_boolean"
+            }
+        },
+        {
+            "tag": "dt",
+            "input": {
+                "kind": "string",
+                "value": "2026-10-02 18:30:00"
+            },
+            "result": {
+                "tag": "dt",
+                "value": "2026-10-02T18:30:00.000000"
+            }
+        },
+        {
+            "tag": "dt",
+            "input": {
+                "kind": "string",
+                "value": "2026-10-02 18:30:00.5"
+            },
+            "result": {
+                "tag": "dt",
+                "value": "2026-10-02T18:30:00.500000"
+            }
+        },
+        {
+            "tag": "dt",
+            "input": {
+                "kind": "string",
+                "value": "2026-10-02 18:30:00.123456"
+            },
+            "result": {
+                "tag": "dt",
+                "value": "2026-10-02T18:30:00.123456"
+            }
+        },
+        {
+            "tag": "dt",
+            "input": {
+                "kind": "string",
+                "value": "2026-10-02T18:30:00"
+            },
+            "result": {
+                "tag": "dt",
+                "value": "2026-10-02T18:30:00.000000"
+            }
+        },
+        {
+            "tag": "dt",
+            "input": {
+                "kind": "string",
+                "value": "2026-10-02 18:30:00Z"
+            },
+            "result": {
+                "tag": "dt",
+                "value": "2026-10-02T18:30:00.000000Z"
+            }
+        },
+        {
+            "tag": "dt",
+            "input": {
+                "kind": "string",
+                "value": "2026-10-02 20:30:00+02"
+            },
+            "result": {
+                "tag": "dt",
+                "value": "2026-10-02T18:30:00.000000Z"
+            }
+        },
+        {
+            "tag": "dt",
+            "input": {
+                "kind": "string",
+                "value": "2026-10-02 14:30:00.25-04"
+            },
+            "result": {
+                "tag": "dt",
+                "value": "2026-10-02T18:30:00.250000Z"
+            }
+        },
+        {
+            "tag": "dt",
+            "input": {
+                "kind": "string",
+                "value": "2026-10-03 00:00:00+05:30"
+            },
+            "result": {
+                "tag": "dt",
+                "value": "2026-10-02T18:30:00.000000Z"
+            }
+        },
+        {
+            "tag": "dt",
+            "input": {
+                "kind": "string",
+                "value": "1899-12-31 23:59:59+01:39:49"
+            },
+            "result": {
+                "tag": "dt",
+                "value": "1899-12-31T22:20:10.000000Z"
+            }
+        },
+        {
+            "tag": "dt",
+            "input": {
+                "kind": "string",
+                "value": "2026-10-02 23:30:00-01:00"
+            },
+            "result": {
+                "tag": "dt",
+                "value": "2026-10-03T00:30:00.000000Z"
+            }
+        },
+        {
+            "tag": "dt",
+            "input": {
+                "kind": "datetime",
+                "value": "2026-10-02T14:30:00.000000-04:00"
+            },
+            "result": {
+                "tag": "dt",
+                "value": "2026-10-02T18:30:00.000000Z"
+            }
+        },
+        {
+            "tag": "auto",
+            "input": {
+                "kind": "datetime",
+                "value": "2026-10-02T20:30:00.123456+02:00"
+            },
+            "result": {
+                "tag": "dt",
+                "value": "2026-10-02T18:30:00.123456Z"
+            }
+        },
+        {
+            "tag": "dt",
+            "input": {
+                "kind": "string",
+                "value": "2026-13-01 00:00:00"
+            },
+            "result": {
+                "error": "invalid_datetime"
+            }
+        },
+        {
+            "tag": "dt",
+            "input": {
+                "kind": "string",
+                "value": "2026-02-30 00:00:00"
+            },
+            "result": {
+                "error": "invalid_datetime"
+            }
+        },
+        {
+            "tag": "dt",
+            "input": {
+                "kind": "string",
+                "value": "2026-10-02"
+            },
+            "result": {
+                "error": "invalid_datetime"
+            }
+        },
+        {
+            "tag": "dt",
+            "input": {
+                "kind": "string",
+                "value": "infinity"
+            },
+            "result": {
+                "error": "invalid_datetime"
+            }
+        },
+        {
+            "tag": "dt",
+            "input": {
+                "kind": "string",
+                "value": "2026-10-02 24:00:00"
+            },
+            "result": {
+                "error": "invalid_datetime"
+            }
+        },
+        {
+            "tag": "dt",
+            "input": {
+                "kind": "string",
+                "value": "2026-10-02 18:30:00 BC"
+            },
+            "result": {
+                "error": "invalid_datetime"
+            }
+        },
+        {
+            "tag": "dt",
+            "input": {
+                "kind": "string",
+                "value": "2026-10-02 18:30:60"
+            },
+            "result": {
+                "error": "invalid_datetime"
+            }
+        },
+        {
+            "tag": "dt",
+            "input": {
+                "kind": "int",
+                "value": 12345
+            },
+            "result": {
+                "error": "invalid_datetime"
+            }
+        },
+        {
+            "tag": "dt",
+            "input": {
+                "kind": "string",
+                "value": "2024-02-29 12:00:00"
+            },
+            "result": {
+                "tag": "dt",
+                "value": "2024-02-29T12:00:00.000000"
+            }
+        },
+        {
+            "tag": "date",
+            "input": {
+                "kind": "string",
+                "value": "2026-10-02"
+            },
+            "result": {
+                "tag": "date",
+                "value": "2026-10-02"
+            }
+        },
+        {
+            "tag": "date",
+            "input": {
+                "kind": "string",
+                "value": "2026-10-02 00:00:00"
+            },
+            "result": {
+                "tag": "date",
+                "value": "2026-10-02"
+            }
+        },
+        {
+            "tag": "date",
+            "input": {
+                "kind": "string",
+                "value": "2026-10-02T00:00:00.000000"
+            },
+            "result": {
+                "tag": "date",
+                "value": "2026-10-02"
+            }
+        },
+        {
+            "tag": "date",
+            "input": {
+                "kind": "string",
+                "value": "2026-10-02 10:00:00"
+            },
+            "result": {
+                "tag": "date",
+                "value": "2026-10-02T10:00:00.000000"
+            }
+        },
+        {
+            "tag": "date",
+            "input": {
+                "kind": "string",
+                "value": "2026-10-02 10:00:00.25"
+            },
+            "result": {
+                "tag": "date",
+                "value": "2026-10-02T10:00:00.250000"
+            }
+        },
+        {
+            "tag": "date",
+            "input": {
+                "kind": "string",
+                "value": "2026-10-02 12:00:00+02:00"
+            },
+            "result": {
+                "tag": "date",
+                "value": "2026-10-02T10:00:00.000000Z"
+            }
+        },
+        {
+            "tag": "date",
+            "input": {
+                "kind": "datetime",
+                "value": "2026-10-01T22:00:00.000000+00:00"
+            },
+            "result": {
+                "tag": "date",
+                "value": "2026-10-01"
+            }
+        },
+        {
+            "tag": "date",
+            "input": {
+                "kind": "string",
+                "value": "2026-02-29"
+            },
+            "result": {
+                "error": "invalid_date"
+            }
+        },
+        {
+            "tag": "date",
+            "input": {
+                "kind": "string",
+                "value": "x"
+            },
+            "result": {
+                "error": "invalid_date"
+            }
+        },
+        {
+            "tag": "date",
+            "input": {
+                "kind": "int",
+                "value": 20261002
+            },
+            "result": {
+                "error": "invalid_date"
+            }
+        },
+        {
+            "tag": "date",
+            "input": {
+                "kind": "string",
+                "value": "2026-10-02 24:00:00"
+            },
+            "result": {
+                "error": "invalid_date"
+            }
+        },
+        {
+            "tag": "date",
+            "input": {
+                "kind": "string",
+                "value": "2026-02-30 10:00:00"
+            },
+            "result": {
+                "error": "invalid_date"
+            }
+        },
+        {
+            "tag": "json",
+            "input": {
+                "kind": "string",
+                "value": "{\"b\": 1, \"a\": [1.0, 2]}"
+            },
+            "result": {
+                "tag": "json",
+                "value": "{\"a\":[1,2],\"b\":1}"
+            }
+        },
+        {
+            "tag": "json",
+            "input": {
+                "kind": "string",
+                "value": "5"
+            },
+            "result": {
+                "tag": "json",
+                "value": "5"
+            }
+        },
+        {
+            "tag": "json",
+            "input": {
+                "kind": "array",
+                "value": "{\"b\":1,\"a\":2}"
+            },
+            "result": {
+                "tag": "json",
+                "value": "{\"a\":2,\"b\":1}"
+            }
+        },
+        {
+            "tag": "json",
+            "input": {
+                "kind": "array",
+                "value": "[3,2.5]"
+            },
+            "result": {
+                "tag": "json",
+                "value": "[3,2.5]"
+            }
+        },
+        {
+            "tag": "json",
+            "input": {
+                "kind": "string",
+                "value": "[12345678901234567890123]"
+            },
+            "result": {
+                "tag": "json",
+                "value": "[\"12345678901234567890123\"]"
+            }
+        },
+        {
+            "tag": "json",
+            "input": {
+                "kind": "string",
+                "value": "{\"a\":"
+            },
+            "result": {
+                "error": "invalid_json"
+            }
+        },
+        {
+            "tag": "json",
+            "input": {
+                "kind": "string",
+                "value": "{\"a\":1,\"a\":2}"
+            },
+            "result": {
+                "tag": "json",
+                "value": "{\"a\":2}"
+            }
+        },
+        {
+            "tag": "json",
+            "input": {
+                "kind": "string",
+                "value": "\"\\u00e9\\ud83d\\ude00\""
+            },
+            "result": {
+                "tag": "json",
+                "value": "\"é😀\""
+            }
+        },
+        {
+            "tag": "json",
+            "input": {
+                "kind": "string",
+                "value": "[1e400]"
+            },
+            "result": {
+                "error": "not_representable"
+            }
+        },
+        {
+            "tag": "auto",
+            "input": {
+                "kind": "array",
+                "value": "{\"b\":1,\"a\":null}"
+            },
+            "result": {
+                "tag": "json",
+                "value": "{\"a\":null,\"b\":1}"
+            }
+        },
+        {
+            "tag": "auto",
+            "input": {
+                "kind": "float",
+                "value": "3ff8000000000000"
+            },
+            "result": {
+                "error": "float_requires_declaration"
+            }
+        },
+        {
+            "tag": "plain",
+            "input": {
+                "kind": "string",
+                "value": "x"
+            },
+            "result": {
+                "tag": "str",
+                "value": "x"
+            }
+        },
+        {
+            "tag": "plain",
+            "input": {
+                "kind": "int",
+                "value": 5
+            },
+            "result": {
+                "tag": "int",
+                "value": "5"
+            }
+        },
+        {
+            "tag": "bin",
+            "input": {
+                "kind": "bytes",
+                "value": "AP8="
+            },
+            "result": {
+                "tag": "bin",
+                "value": "AP8"
+            }
+        },
+        {
+            "tag": "bin",
+            "input": {
+                "kind": "string",
+                "value": ""
+            },
+            "result": {
+                "tag": "bin",
+                "value": ""
+            }
+        },
+        {
+            "tag": "bin",
+            "input": {
+                "kind": "int",
+                "value": 5
+            },
+            "result": {
+                "error": "unsupported_type"
+            }
+        }
+    ],
+    "numbers": [
+        {
+            "bits": "0000000000000000",
+            "format": {
+                "value": "0"
+            },
+            "plain": {
+                "value": "0"
+            }
+        },
+        {
+            "bits": "8000000000000000",
+            "format": {
+                "value": "0"
+            },
+            "plain": {
+                "value": "0"
+            }
+        },
+        {
+            "bits": "0000000000000001",
+            "format": {
+                "value": "5e-324"
+            },
+            "plain": {
+                "value": "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005"
+            }
+        },
+        {
+            "bits": "8000000000000001",
+            "format": {
+                "value": "-5e-324"
+            },
+            "plain": {
+                "value": "-0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005"
+            }
+        },
+        {
+            "bits": "7fefffffffffffff",
+            "format": {
+                "value": "1.7976931348623157e+308"
+            },
+            "plain": {
+                "value": "179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "bits": "ffefffffffffffff",
+            "format": {
+                "value": "-1.7976931348623157e+308"
+            },
+            "plain": {
+                "value": "-179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "bits": "4340000000000000",
+            "format": {
+                "value": "9007199254740992"
+            },
+            "plain": {
+                "value": "9007199254740992"
+            }
+        },
+        {
+            "bits": "c340000000000000",
+            "format": {
+                "value": "-9007199254740992"
+            },
+            "plain": {
+                "value": "-9007199254740992"
+            }
+        },
+        {
+            "bits": "4430000000000000",
+            "format": {
+                "value": "295147905179352830000"
+            },
+            "plain": {
+                "value": "295147905179352830000"
+            }
+        },
+        {
+            "bits": "44b52d02c7e14af5",
+            "format": {
+                "value": "9.999999999999997e+22"
+            },
+            "plain": {
+                "value": "99999999999999970000000"
+            }
+        },
+        {
+            "bits": "44b52d02c7e14af6",
+            "format": {
+                "value": "1e+23"
+            },
+            "plain": {
+                "value": "100000000000000000000000"
+            }
+        },
+        {
+            "bits": "44b52d02c7e14af7",
+            "format": {
+                "value": "1.0000000000000001e+23"
+            },
+            "plain": {
+                "value": "100000000000000010000000"
+            }
+        },
+        {
+            "bits": "444b1ae4d6e2ef4e",
+            "format": {
+                "value": "999999999999999700000"
+            },
+            "plain": {
+                "value": "999999999999999700000"
+            }
+        },
+        {
+            "bits": "444b1ae4d6e2ef4f",
+            "format": {
+                "value": "999999999999999900000"
+            },
+            "plain": {
+                "value": "999999999999999900000"
+            }
+        },
+        {
+            "bits": "444b1ae4d6e2ef50",
+            "format": {
+                "value": "1e+21"
+            },
+            "plain": {
+                "value": "1000000000000000000000"
+            }
+        },
+        {
+            "bits": "3eb0c6f7a0b5ed8c",
+            "format": {
+                "value": "9.999999999999997e-7"
+            },
+            "plain": {
+                "value": "0.0000009999999999999997"
+            }
+        },
+        {
+            "bits": "3eb0c6f7a0b5ed8d",
+            "format": {
+                "value": "0.000001"
+            },
+            "plain": {
+                "value": "0.000001"
+            }
+        },
+        {
+            "bits": "41b3de4355555553",
+            "format": {
+                "value": "333333333.3333332"
+            },
+            "plain": {
+                "value": "333333333.3333332"
+            }
+        },
+        {
+            "bits": "41b3de4355555554",
+            "format": {
+                "value": "333333333.33333325"
+            },
+            "plain": {
+                "value": "333333333.33333325"
+            }
+        },
+        {
+            "bits": "41b3de4355555555",
+            "format": {
+                "value": "333333333.3333333"
+            },
+            "plain": {
+                "value": "333333333.3333333"
+            }
+        },
+        {
+            "bits": "41b3de4355555556",
+            "format": {
+                "value": "333333333.3333334"
+            },
+            "plain": {
+                "value": "333333333.3333334"
+            }
+        },
+        {
+            "bits": "41b3de4355555557",
+            "format": {
+                "value": "333333333.33333343"
+            },
+            "plain": {
+                "value": "333333333.33333343"
+            }
+        },
+        {
+            "bits": "becbf647612f3696",
+            "format": {
+                "value": "-0.0000033333333333333333"
+            },
+            "plain": {
+                "value": "-0.0000033333333333333333"
+            }
+        },
+        {
+            "bits": "43143ff3c1cb0959",
+            "format": {
+                "value": "1424953923781206.2"
+            },
+            "plain": {
+                "value": "1424953923781206.2"
+            }
+        },
+        {
+            "bits": "4012000000000000",
+            "format": {
+                "value": "4.5"
+            },
+            "plain": {
+                "value": "4.5"
+            }
+        },
+        {
+            "bits": "3f60624dd2f1a9fc",
+            "format": {
+                "value": "0.002"
+            },
+            "plain": {
+                "value": "0.002"
+            }
+        },
+        {
+            "bits": "3a53ce9a36f23c10",
+            "format": {
+                "value": "1e-27"
+            },
+            "plain": {
+                "value": "0.000000000000000000000000001"
+            }
+        },
+        {
+            "bits": "46293e5939a08cea",
+            "format": {
+                "value": "1e+30"
+            },
+            "plain": {
+                "value": "1000000000000000000000000000000"
+            }
+        },
+        {
+            "bits": "3e7ad7f29abcaf48",
+            "format": {
+                "value": "1e-7"
+            },
+            "plain": {
+                "value": "0.0000001"
+            }
+        },
+        {
+            "bits": "3eb0c6f7a0b5ed8d",
+            "format": {
+                "value": "0.000001"
+            },
+            "plain": {
+                "value": "0.000001"
+            }
+        },
+        {
+            "bits": "4059000000000000",
+            "format": {
+                "value": "100"
+            },
+            "plain": {
+                "value": "100"
+            }
+        },
+        {
+            "bits": "bff8000000000000",
+            "format": {
+                "value": "-1.5"
+            },
+            "plain": {
+                "value": "-1.5"
+            }
+        },
+        {
+            "bits": "3fb999999999999a",
+            "format": {
+                "value": "0.1"
+            },
+            "plain": {
+                "value": "0.1"
+            }
+        },
+        {
+            "bits": "419d6f3454000000",
+            "format": {
+                "value": "123456789"
+            },
+            "plain": {
+                "value": "123456789"
+            }
+        },
+        {
+            "bits": "4025000000000000",
+            "format": {
+                "value": "10.5"
+            },
+            "plain": {
+                "value": "10.5"
+            }
+        },
+        {
+            "bits": "444b1ae4d6e2ef50",
+            "format": {
+                "value": "1e+21"
+            },
+            "plain": {
+                "value": "1000000000000000000000"
+            }
+        },
+        {
+            "bits": "3fd3333333333334",
+            "format": {
+                "value": "0.30000000000000004"
+            },
+            "plain": {
+                "value": "0.30000000000000004"
+            }
+        },
+        {
+            "bits": "c05ed00000000000",
+            "format": {
+                "value": "-123.25"
+            },
+            "plain": {
+                "value": "-123.25"
+            }
+        },
+        {
+            "bits": "7ff8000000000000",
+            "format": {
+                "error": "not_representable"
+            },
+            "plain": {
+                "error": "not_representable"
+            }
+        },
+        {
+            "bits": "7ff0000000000000",
+            "format": {
+                "error": "not_representable"
+            },
+            "plain": {
+                "error": "not_representable"
+            }
+        },
+        {
+            "bits": "fff0000000000000",
+            "format": {
+                "error": "not_representable"
+            },
+            "plain": {
+                "error": "not_representable"
+            }
+        }
+    ],
+    "jcs": [
+        {
+            "input": "{\"b\":2,\"a\":1,\"c\":{\"z\":[3,{\"y\":1,\"x\":2}],\"é\":\"\\u00e9\"}}",
+            "result": {
+                "value": "{\"a\":1,\"b\":2,\"c\":{\"z\":[3,{\"x\":2,\"y\":1}],\"é\":\"é\"}}"
+            }
+        },
+        {
+            "input": "[1.0,-0,1e2,0.5e-3,\"\\u2028\\u0000\"]",
+            "result": {
+                "value": "[1,0,100,0.0005,\"\u2028\\u0000\"]"
+            }
+        },
+        {
+            "input": "\"\\ud834\\udd1e\"",
+            "result": {
+                "value": "\"𝄞\""
+            }
+        },
+        {
+            "input": "{\"\":1,\"\\u0080\":2,\"\\ud83d\\ude00\":3,\"\\ufb33\":4}",
+            "result": {
+                "value": "{\"\":1,\"\":2,\"😀\":3,\"דּ\":4}"
+            }
+        },
+        {
+            "input": "[true,false,null,{}]",
+            "result": {
+                "value": "[true,false,null,{}]"
+            }
+        },
+        {
+            "input": "{\"a\":1,\"a\":2}",
+            "result": {
+                "value": "{\"a\":2}"
+            }
+        },
+        {
+            "input": "[1e400]",
+            "result": {
+                "error": "not_representable"
+            }
+        },
+        {
+            "input": "[",
+            "result": {
+                "error": "invalid_json"
+            }
+        },
+        {
+            "input": "\"\\ud800\"",
+            "result": {
+                "error": "invalid_json"
+            }
+        },
+        {
+            "input": "[9223372036854775807,9223372036854775808,-9223372036854775808,-9223372036854775809,18446744073709551616]",
+            "result": {
+                "value": "[9223372036854775807,\"9223372036854775808\",-9223372036854775808,\"-9223372036854775809\",\"18446744073709551616\"]"
+            }
+        },
+        {
+            "input": "{\"k\":[1, 2.50, -0.0, 1E-7]}",
+            "result": {
+                "value": "{\"k\":[1,2.5,0,1e-7]}"
+            }
+        },
+        {
+            "input": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+            "result": {
+                "value": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+            }
+        },
+        {
+            "input": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+            "result": {
+                "error": "invalid_json"
+            }
+        },
+        {
+            "input": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+            "result": {
+                "error": "invalid_json"
+            }
+        }
+    ]
+}
