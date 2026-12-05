@@ -1,0 +1,335 @@
+{
+    "note": "resealWhere (a bulk acknowledgement) and updateAndReseal (a verified mass update) on three rows; seals \"main\" (number, amount) and \"label\" (number). B-2 is tampered before the first step, B-3 before the last. The ledger after each step.",
+    "seals": {
+        "main": [
+            "number",
+            "amount"
+        ],
+        "label": [
+            "number"
+        ]
+    },
+    "steps": [
+        {
+            "op": "reseal_where",
+            "rows": [
+                "B-1",
+                "B-2"
+            ],
+            "reason": "bulk fix",
+            "report": {
+                "resealed": 0,
+                "acknowledged": 1,
+                "skipped": 3,
+                "failed": 0
+            },
+            "ledger": [
+                {
+                    "row": "B-1",
+                    "seal": "label",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null,
+                    "reason": null,
+                    "changed": null
+                },
+                {
+                    "row": "B-1",
+                    "seal": "main",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null,
+                    "reason": null,
+                    "changed": null
+                },
+                {
+                    "row": "B-2",
+                    "seal": "label",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null,
+                    "reason": null,
+                    "changed": null
+                },
+                {
+                    "row": "B-2",
+                    "seal": "main",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null,
+                    "reason": null,
+                    "changed": null
+                },
+                {
+                    "row": "B-2",
+                    "seal": "main",
+                    "version": 2,
+                    "event": "acknowledged",
+                    "previous_status": "tampered",
+                    "reason": "bulk fix",
+                    "changed": [
+                        "a:amount"
+                    ]
+                },
+                {
+                    "row": "B-3",
+                    "seal": "label",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null,
+                    "reason": null,
+                    "changed": null
+                },
+                {
+                    "row": "B-3",
+                    "seal": "main",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null,
+                    "reason": null,
+                    "changed": null
+                }
+            ]
+        },
+        {
+            "op": "update_and_reseal",
+            "rows": [
+                "B-1",
+                "B-3"
+            ],
+            "values": {
+                "amount": "9.00"
+            },
+            "reason": "repricing",
+            "report": {
+                "resealed": 2,
+                "acknowledged": 0,
+                "skipped": 0,
+                "failed": 0
+            },
+            "ledger": [
+                {
+                    "row": "B-1",
+                    "seal": "label",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null,
+                    "reason": null,
+                    "changed": null
+                },
+                {
+                    "row": "B-1",
+                    "seal": "label",
+                    "version": 2,
+                    "event": "resealed",
+                    "previous_status": null,
+                    "reason": "repricing",
+                    "changed": null
+                },
+                {
+                    "row": "B-1",
+                    "seal": "main",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null,
+                    "reason": null,
+                    "changed": null
+                },
+                {
+                    "row": "B-1",
+                    "seal": "main",
+                    "version": 2,
+                    "event": "resealed",
+                    "previous_status": null,
+                    "reason": "repricing",
+                    "changed": null
+                },
+                {
+                    "row": "B-2",
+                    "seal": "label",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null,
+                    "reason": null,
+                    "changed": null
+                },
+                {
+                    "row": "B-2",
+                    "seal": "main",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null,
+                    "reason": null,
+                    "changed": null
+                },
+                {
+                    "row": "B-2",
+                    "seal": "main",
+                    "version": 2,
+                    "event": "acknowledged",
+                    "previous_status": "tampered",
+                    "reason": "bulk fix",
+                    "changed": [
+                        "a:amount"
+                    ]
+                },
+                {
+                    "row": "B-3",
+                    "seal": "label",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null,
+                    "reason": null,
+                    "changed": null
+                },
+                {
+                    "row": "B-3",
+                    "seal": "label",
+                    "version": 2,
+                    "event": "resealed",
+                    "previous_status": null,
+                    "reason": "repricing",
+                    "changed": null
+                },
+                {
+                    "row": "B-3",
+                    "seal": "main",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null,
+                    "reason": null,
+                    "changed": null
+                },
+                {
+                    "row": "B-3",
+                    "seal": "main",
+                    "version": 2,
+                    "event": "resealed",
+                    "previous_status": null,
+                    "reason": "repricing",
+                    "changed": null
+                }
+            ]
+        },
+        {
+            "op": "update_and_reseal",
+            "rows": [
+                "B-2",
+                "B-3"
+            ],
+            "values": {
+                "amount": "7.00"
+            },
+            "reason": "refused",
+            "refused": true,
+            "amounts": [
+                "9",
+                "2",
+                "3"
+            ],
+            "ledger": [
+                {
+                    "row": "B-1",
+                    "seal": "label",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null,
+                    "reason": null,
+                    "changed": null
+                },
+                {
+                    "row": "B-1",
+                    "seal": "label",
+                    "version": 2,
+                    "event": "resealed",
+                    "previous_status": null,
+                    "reason": "repricing",
+                    "changed": null
+                },
+                {
+                    "row": "B-1",
+                    "seal": "main",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null,
+                    "reason": null,
+                    "changed": null
+                },
+                {
+                    "row": "B-1",
+                    "seal": "main",
+                    "version": 2,
+                    "event": "resealed",
+                    "previous_status": null,
+                    "reason": "repricing",
+                    "changed": null
+                },
+                {
+                    "row": "B-2",
+                    "seal": "label",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null,
+                    "reason": null,
+                    "changed": null
+                },
+                {
+                    "row": "B-2",
+                    "seal": "main",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null,
+                    "reason": null,
+                    "changed": null
+                },
+                {
+                    "row": "B-2",
+                    "seal": "main",
+                    "version": 2,
+                    "event": "acknowledged",
+                    "previous_status": "tampered",
+                    "reason": "bulk fix",
+                    "changed": [
+                        "a:amount"
+                    ]
+                },
+                {
+                    "row": "B-3",
+                    "seal": "label",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null,
+                    "reason": null,
+                    "changed": null
+                },
+                {
+                    "row": "B-3",
+                    "seal": "label",
+                    "version": 2,
+                    "event": "resealed",
+                    "previous_status": null,
+                    "reason": "repricing",
+                    "changed": null
+                },
+                {
+                    "row": "B-3",
+                    "seal": "main",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null,
+                    "reason": null,
+                    "changed": null
+                },
+                {
+                    "row": "B-3",
+                    "seal": "main",
+                    "version": 2,
+                    "event": "resealed",
+                    "previous_status": null,
+                    "reason": "repricing",
+                    "changed": null
+                }
+            ]
+        }
+    ]
+}

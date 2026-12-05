@@ -6,6 +6,7 @@ use Carbon\CarbonImmutable;
 use GuzzleHttp\Psr7\Request as PsrRequest;
 use GuzzleHttp\Psr7\Uri;
 use GuzzleHttp\Psr7\Utils;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Http\Request;
@@ -25,6 +26,7 @@ use RoundlyConsulting\Sentinel\Contracts\Sealable;
 use RoundlyConsulting\Sentinel\DataTransferObjects\HealthCheck;
 use RoundlyConsulting\Sentinel\DataTransferObjects\HealthReport;
 use RoundlyConsulting\Sentinel\DataTransferObjects\IdempotentRequest;
+use RoundlyConsulting\Sentinel\DataTransferObjects\ResealReport;
 use RoundlyConsulting\Sentinel\DataTransferObjects\SigningOptions;
 use RoundlyConsulting\Sentinel\Definition\SealBuilder;
 use RoundlyConsulting\Sentinel\Definition\SealType;
@@ -40,6 +42,7 @@ use RoundlyConsulting\Sentinel\Exceptions\IdempotencyRequestInProgressException;
 use RoundlyConsulting\Sentinel\Exceptions\IdempotentResponseUnavailableException;
 use RoundlyConsulting\Sentinel\Exceptions\InvalidIdempotencyKeyException;
 use RoundlyConsulting\Sentinel\Exceptions\NonceRejectedException;
+use RoundlyConsulting\Sentinel\Exceptions\TamperedModelException;
 use RoundlyConsulting\Sentinel\Facades\Sentinel;
 use RoundlyConsulting\Sentinel\Http\Messages\PsrRequestView;
 use RoundlyConsulting\Sentinel\Http\Signatures\SignatureBase;
@@ -800,5 +803,84 @@ it('matches the verified middleware and intact rule contract fixture', function 
         'note' => 'sentinel.verified refusing a tampered route model (a JSON request, app.debug off), and the IntactSeal rule messages for the attribute invoice_id.',
         'responses' => $responses,
         'rules' => $rules,
+    ]));
+});
+
+it('matches the bulk reseal contract fixture', function (): void {
+    $class = 'BulkSealable'.bin2hex(random_bytes(4));
+
+    eval('final class '.$class.' extends '.Model::class.' implements '.Sealable::class.' {
+        use '.HasSeals::class.';
+        protected $table = "invoices";
+        protected $guarded = [];
+        public static function defineSeals('.SealBuilder::class.' $seals): void {
+            $seals->seal("main")->attributes("number", "amount");
+            $seals->seal("label")->attributes("number");
+        }
+    }');
+
+    $ids = [];
+    foreach (['B-1', 'B-2', 'B-3'] as $number) {
+        $ids[$number] = $class::query()->create(['number' => $number, 'amount' => '1.00'])->getKey();
+    }
+    $ledger = static fn (): array => LedgerEntry::query()->whereIn('sealable_id', array_values($ids))
+        ->orderBy('sealable_id')->orderBy('seal')->orderBy('version')->get()
+        ->map(static fn (LedgerEntry $entry): array => [
+            'row' => array_search($entry->sealable_id, $ids, false),
+            'seal' => $entry->seal,
+            'version' => (int) $entry->version,
+            'event' => $entry->event->value ?? null,
+            'previous_status' => $entry->previous_status,
+            'reason' => $entry->reason,
+            'changed' => $entry->changed,
+        ])->all();
+    $report = static fn (ResealReport $report): array => [
+        'resealed' => $report->resealed,
+        'acknowledged' => $report->acknowledged,
+        'skipped' => $report->skipped,
+        'failed' => $report->failed,
+    ];
+    $seals = Sentinel::model($class);
+    $steps = [];
+
+    DB::table('invoices')->where('id', $ids['B-2'])->update(['amount' => '2.00']);
+    $steps[] = [
+        'op' => 'reseal_where',
+        'rows' => ['B-1', 'B-2'],
+        'reason' => 'bulk fix',
+        'report' => $report($seals->resealWhere(static fn (Builder $query) => $query->whereIn('number', ['B-1', 'B-2']), 'bulk fix')),
+        'ledger' => $ledger(),
+    ];
+
+    $steps[] = [
+        'op' => 'update_and_reseal',
+        'rows' => ['B-1', 'B-3'],
+        'values' => ['amount' => '9.00'],
+        'reason' => 'repricing',
+        'report' => $report($seals->updateAndReseal(static fn (Builder $query) => $query->whereIn('number', ['B-1', 'B-3']), ['amount' => '9.00'], 'repricing')),
+        'ledger' => $ledger(),
+    ];
+
+    DB::table('invoices')->where('id', $ids['B-3'])->update(['amount' => '3.00']);
+    $refused = false;
+    try {
+        $seals->updateAndReseal(static fn (Builder $query) => $query->whereIn('number', ['B-2', 'B-3']), ['amount' => '7.00'], 'refused');
+    } catch (TamperedModelException) {
+        $refused = true;
+    }
+    $steps[] = [
+        'op' => 'update_and_reseal',
+        'rows' => ['B-2', 'B-3'],
+        'values' => ['amount' => '7.00'],
+        'reason' => 'refused',
+        'refused' => $refused,
+        'amounts' => DB::table('invoices')->whereIn('id', array_values($ids))->orderBy('id')->pluck('amount')->map(static fn ($amount): string => (string) $amount)->all(),
+        'ledger' => $ledger(),
+    ];
+
+    sentinelContract('bulk-reseals.json', sentinelContractJson([
+        'note' => 'resealWhere (a bulk acknowledgement) and updateAndReseal (a verified mass update) on three rows; seals "main" (number, amount) and "label" (number). B-2 is tampered before the first step, B-3 before the last. The ledger after each step.',
+        'seals' => ['main' => ['number', 'amount'], 'label' => ['number']],
+        'steps' => $steps,
     ]));
 });
