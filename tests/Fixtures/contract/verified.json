@@ -1,0 +1,32 @@
+{
+    "note": "sentinel.verified refusing a tampered route model (a JSON request, app.debug off), and the IntactSeal rule messages for the attribute invoice_id.",
+    "responses": [
+        {
+            "locale": "en",
+            "status": 409,
+            "body": "{\n    \"message\": \"The requested resource failed an integrity check.\"\n}"
+        },
+        {
+            "locale": "sk",
+            "status": 409,
+            "body": "{\n    \"message\": \"Po\\u017eadovan\\u00fd zdroj nepre\\u0161iel kontrolou integrity.\"\n}"
+        }
+    ],
+    "rules": [
+        {
+            "locale": "en",
+            "case": "tampered",
+            "message": "The selected invoice id failed an integrity check."
+        },
+        {
+            "locale": "sk",
+            "case": "tampered",
+            "message": "Vybraný invoice id neprešiel kontrolou integrity."
+        },
+        {
+            "locale": "en",
+            "case": "missing",
+            "message": "The selected invoice id is invalid."
+        }
+    ]
+}

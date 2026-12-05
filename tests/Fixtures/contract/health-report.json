@@ -1,0 +1,37 @@
+{
+    "names": [
+        "configuration",
+        "signing_keys",
+        "app_key",
+        "tables",
+        "models",
+        "anchors",
+        "checkpoints",
+        "schedule",
+        "retired_keys",
+        "stores",
+        "key_envelopes"
+    ],
+    "statuses": [
+        "ok",
+        "warning",
+        "failure"
+    ],
+    "outputs": [
+        {
+            "report": "warnings",
+            "strict": false,
+            "json": "{\n    \"failed\": false,\n    \"checks\": [\n        {\n            \"name\": \"configuration\",\n            \"status\": \"ok\",\n            \"message\": \"config/sentinel.php is valid\"\n        },\n        {\n            \"name\": \"anchors\",\n            \"status\": \"warning\",\n            \"message\": \"none configured: a rollback of the whole database is undetectable (set SENTINEL_ANCHORS)\"\n        },\n        {\n            \"name\": \"key_envelopes\",\n            \"status\": \"warning\",\n            \"message\": \"1 database key(s) use the legacy envelope (sentinel.key/1) \\u2014 run \\\"sentinel:key:reseal\\\"\"\n        }\n    ]\n}"
+        },
+        {
+            "report": "warnings",
+            "strict": true,
+            "json": "{\n    \"failed\": true,\n    \"checks\": [\n        {\n            \"name\": \"configuration\",\n            \"status\": \"ok\",\n            \"message\": \"config/sentinel.php is valid\"\n        },\n        {\n            \"name\": \"anchors\",\n            \"status\": \"warning\",\n            \"message\": \"none configured: a rollback of the whole database is undetectable (set SENTINEL_ANCHORS)\"\n        },\n        {\n            \"name\": \"key_envelopes\",\n            \"status\": \"warning\",\n            \"message\": \"1 database key(s) use the legacy envelope (sentinel.key/1) \\u2014 run \\\"sentinel:key:reseal\\\"\"\n        }\n    ]\n}"
+        },
+        {
+            "report": "failing",
+            "strict": false,
+            "json": "{\n    \"failed\": true,\n    \"checks\": [\n        {\n            \"name\": \"configuration\",\n            \"status\": \"ok\",\n            \"message\": \"config/sentinel.php is valid\"\n        },\n        {\n            \"name\": \"anchors\",\n            \"status\": \"warning\",\n            \"message\": \"none configured: a rollback of the whole database is undetectable (set SENTINEL_ANCHORS)\"\n        },\n        {\n            \"name\": \"key_envelopes\",\n            \"status\": \"warning\",\n            \"message\": \"1 database key(s) use the legacy envelope (sentinel.key/1) \\u2014 run \\\"sentinel:key:reseal\\\"\"\n        },\n        {\n            \"name\": \"tables\",\n            \"status\": \"failure\",\n            \"message\": \"missing: sentinel_keys on [sqlite]\"\n        }\n    ]\n}"
+        }
+    ]
+}

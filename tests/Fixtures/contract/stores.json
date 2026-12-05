@@ -1,0 +1,37 @@
+{
+    "note": "The cache stores: response vault payloads bound to the cache store (random nonces) for scope user:web:7, key digest digest-1, under app_key; the cache keys of idempotency records and nonces.",
+    "app_key": "base64:ISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0A=",
+    "snapshots": [
+        {
+            "status": 201,
+            "json": "{\"v\":1,\"status\":201,\"headers\":{\"content-type\":[\"application/json\"],\"location\":[\"/orders/7\"]},\"header_encoding\":\"utf8\",\"encoding\":\"utf8\",\"body\":\"{\\\"id\\\":7,\\\"name\\\":\\\"Ž\\\"}\"}",
+            "vault": "sentinel:aes-256-gcm:jHErpoHhITTKXpzLpjyUt6Pl2wYeAeWEnH-yVmWWW4P08atpl2RqB8dY_-5mO3pACi88mggKRjOWSipdhTIUJ466cFzsCHter2YGPKSf6O3rPnVGQ7B1gF12gm4JeM0UVOn9LlGOgpAcH_bWn1FY62Utnq-pGCmHTg1FkyvRfDYmdjLU8nI6m5WyZ-xie0qr2G7ujBHtwkDlvpAEUTC0MGXH8rDd-RrplQm74BX4LV9U-h-1fbBigGarg5x7Ecn9OuBbdD8sX_g"
+        },
+        {
+            "status": 200,
+            "json": "{\"v\":1,\"status\":200,\"headers\":[],\"header_encoding\":\"utf8\",\"encoding\":\"utf8\",\"body\":\"{\\\"ok\\\":true}\"}",
+            "vault": "sentinel:aes-256-gcm:toDPbteMERnpRSpTcYdBQxas7M60HbC1z1WhzJhbi6QlS0MGU3Jr4BGm3zcm_xznC5xsuiXRyERMLj6UziZZhhPGOzitnBL2E-QvVt_VdxsjU5PTEWcMt6z3D1bawbP99huo6d7nFk1WafH5hZJ_FRRC_nnWWRrKXFuTpIM4Iw"
+        }
+    ],
+    "keys": [
+        {
+            "store": "idempotency",
+            "digest": "digest-1",
+            "key": "sentinel:idem:digest-1"
+        },
+        {
+            "store": "nonce",
+            "purpose": "url:invoices.download",
+            "digest": "ZGlnZXN0",
+            "suffix": "issued",
+            "key": "sentinel:nonce:url:invoices.download:ZGlnZXN0:issued"
+        },
+        {
+            "store": "nonce",
+            "purpose": "sig:http:partner",
+            "digest": "ZGlnZXN0",
+            "suffix": "used",
+            "key": "sentinel:nonce:sig:http:partner:ZGlnZXN0:used"
+        }
+    ]
+}

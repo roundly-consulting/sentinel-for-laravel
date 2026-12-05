@@ -1,0 +1,188 @@
+{
+    "note": "A soft-deleting sealable with three seals: \"covers\" seals deleted_at, \"plain\" does not, \"computed\" has a computed field. The ledger of the row after each write.",
+    "seals": {
+        "covers": [
+            "number",
+            "deleted_at"
+        ],
+        "plain": [
+            "number"
+        ],
+        "computed": [
+            "number",
+            "c:one"
+        ]
+    },
+    "steps": [
+        {
+            "op": "create",
+            "ledger": [
+                {
+                    "seal": "computed",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null
+                },
+                {
+                    "seal": "covers",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null
+                },
+                {
+                    "seal": "plain",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null
+                }
+            ]
+        },
+        {
+            "op": "soft_delete",
+            "ledger": [
+                {
+                    "seal": "computed",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null
+                },
+                {
+                    "seal": "computed",
+                    "version": 2,
+                    "event": "resealed",
+                    "previous_status": null
+                },
+                {
+                    "seal": "covers",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null
+                },
+                {
+                    "seal": "covers",
+                    "version": 2,
+                    "event": "resealed",
+                    "previous_status": null
+                },
+                {
+                    "seal": "plain",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null
+                }
+            ]
+        },
+        {
+            "op": "restore",
+            "ledger": [
+                {
+                    "seal": "computed",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null
+                },
+                {
+                    "seal": "computed",
+                    "version": 2,
+                    "event": "resealed",
+                    "previous_status": null
+                },
+                {
+                    "seal": "computed",
+                    "version": 3,
+                    "event": "resealed",
+                    "previous_status": null
+                },
+                {
+                    "seal": "covers",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null
+                },
+                {
+                    "seal": "covers",
+                    "version": 2,
+                    "event": "resealed",
+                    "previous_status": null
+                },
+                {
+                    "seal": "covers",
+                    "version": 3,
+                    "event": "resealed",
+                    "previous_status": null
+                },
+                {
+                    "seal": "plain",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null
+                }
+            ]
+        },
+        {
+            "op": "force_delete",
+            "ledger": [
+                {
+                    "seal": "computed",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null
+                },
+                {
+                    "seal": "computed",
+                    "version": 2,
+                    "event": "resealed",
+                    "previous_status": null
+                },
+                {
+                    "seal": "computed",
+                    "version": 3,
+                    "event": "resealed",
+                    "previous_status": null
+                },
+                {
+                    "seal": "computed",
+                    "version": 4,
+                    "event": "deleted",
+                    "previous_status": "intact"
+                },
+                {
+                    "seal": "covers",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null
+                },
+                {
+                    "seal": "covers",
+                    "version": 2,
+                    "event": "resealed",
+                    "previous_status": null
+                },
+                {
+                    "seal": "covers",
+                    "version": 3,
+                    "event": "resealed",
+                    "previous_status": null
+                },
+                {
+                    "seal": "covers",
+                    "version": 4,
+                    "event": "deleted",
+                    "previous_status": "intact"
+                },
+                {
+                    "seal": "plain",
+                    "version": 1,
+                    "event": "sealed",
+                    "previous_status": null
+                },
+                {
+                    "seal": "plain",
+                    "version": 2,
+                    "event": "deleted",
+                    "previous_status": "intact"
+                }
+            ]
+        }
+    ]
+}

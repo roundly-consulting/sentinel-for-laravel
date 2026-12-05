@@ -25,6 +25,10 @@
         {
             "route": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
             "purpose": "url:rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+        },
+        {
+            "route": "app::http::handlers::invoices::download",
+            "purpose": "url:app::http::handlers::invoices::download"
         }
     ],
     "nonce_scopes": [

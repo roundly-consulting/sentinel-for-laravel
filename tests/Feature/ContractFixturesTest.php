@@ -6,19 +6,31 @@ use Carbon\CarbonImmutable;
 use GuzzleHttp\Psr7\Request as PsrRequest;
 use GuzzleHttp\Psr7\Uri;
 use GuzzleHttp\Psr7\Utils;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Validator;
 use Psr\Http\Message\RequestInterface;
+use RoundlyConsulting\Sentinel\Actions\CheckInstallationAction;
 use RoundlyConsulting\Sentinel\Canonical\Jcs;
 use RoundlyConsulting\Sentinel\Canonical\JcsNumber;
 use RoundlyConsulting\Sentinel\Canonical\Normalizer;
+use RoundlyConsulting\Sentinel\Concerns\HasSeals;
+use RoundlyConsulting\Sentinel\Contracts\Sealable;
+use RoundlyConsulting\Sentinel\DataTransferObjects\HealthCheck;
+use RoundlyConsulting\Sentinel\DataTransferObjects\HealthReport;
 use RoundlyConsulting\Sentinel\DataTransferObjects\IdempotentRequest;
 use RoundlyConsulting\Sentinel\DataTransferObjects\SigningOptions;
+use RoundlyConsulting\Sentinel\Definition\SealBuilder;
 use RoundlyConsulting\Sentinel\Definition\SealType;
 use RoundlyConsulting\Sentinel\Enums\Algorithm;
 use RoundlyConsulting\Sentinel\Enums\DigestAlgorithm;
+use RoundlyConsulting\Sentinel\Enums\HealthStatus;
 use RoundlyConsulting\Sentinel\Enums\SignatureRejection;
 use RoundlyConsulting\Sentinel\Exceptions\CanonicalizationException;
 use RoundlyConsulting\Sentinel\Exceptions\HttpSignatureException;
@@ -37,12 +49,17 @@ use RoundlyConsulting\Sentinel\Http\StructuredFields\Serializer;
 use RoundlyConsulting\Sentinel\Idempotency\RequestFingerprint;
 use RoundlyConsulting\Sentinel\Idempotency\ResponseSnapshot;
 use RoundlyConsulting\Sentinel\Idempotency\ResponseVault;
+use RoundlyConsulting\Sentinel\Idempotency\Stores\CacheIdempotencyStore;
 use RoundlyConsulting\Sentinel\Keys\EnvelopeData;
 use RoundlyConsulting\Sentinel\Keys\KeyEnvelope;
 use RoundlyConsulting\Sentinel\Keys\KeyStoreManager;
 use RoundlyConsulting\Sentinel\Keys\StorageCipher;
 use RoundlyConsulting\Sentinel\Models\Key;
+use RoundlyConsulting\Sentinel\Models\LedgerEntry;
 use RoundlyConsulting\Sentinel\Nonces\NonceDigest;
+use RoundlyConsulting\Sentinel\Nonces\Stores\CacheNonceStore;
+use RoundlyConsulting\Sentinel\Rules\IntactSeal;
+use RoundlyConsulting\Sentinel\Tests\Fixtures\Models\Invoice;
 
 /*
  * The contract fixtures the Rust twin (sentinel-for-rust-laravel) copies byte-identical: the
@@ -534,7 +551,7 @@ it('matches the nonces and problems contract fixture', function (): void {
 
     sentinelContract('nonces-problems.json', sentinelContractJson([
         'nonces' => array_map(static fn (string $nonce): array => ['nonce' => $nonce, 'digest' => NonceDigest::of($nonce)], ['abc', 'n0nce-with-dashes_and_underscores', 'žluťoučký']),
-        'route_purposes' => array_map(static fn (string $route): array => ['route' => $route, 'purpose' => NonceDigest::routePurpose($route)], ['invoices.download', 'a b', str_repeat('r', 80)]),
+        'route_purposes' => array_map(static fn (string $route): array => ['route' => $route, 'purpose' => NonceDigest::routePurpose($route)], ['invoices.download', 'a b', str_repeat('r', 80), 'app::http::handlers::invoices::download']),
         'nonce_scopes' => [
             ['ring' => 'http', 'kid' => 'partner', 'scope' => SignatureVerifier::nonceScope('http', 'partner')],
             ['ring' => 'partners', 'kid' => 'acme-20261002-abc123', 'scope' => SignatureVerifier::nonceScope('partners', 'acme-20261002-abc123')],
@@ -650,4 +667,138 @@ it('matches the canonical values contract fixture', function (): void {
     ], $texts);
 
     sentinelContract('canonical-values.json', sentinelContractJson(['normalize' => $normalized, 'numbers' => $numbers, 'jcs' => $json]));
+});
+
+it('matches the stores contract fixture', function (): void {
+    config()->set('app.key', 'base64:ISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0A=');
+    config()->set('app.previous_keys', []);
+
+    $vault = app(ResponseVault::class);
+    $request = new IdempotentRequest('digest-1', 'user:web:7', 'fp', 86400);
+    $snapshots = [
+        new ResponseSnapshot(201, ['content-type' => ['application/json'], 'location' => ['/orders/7']], '{"id":7,"name":"Ž"}'),
+        ResponseSnapshot::forValue(['ok' => true]),
+    ];
+    $key = static fn (string $class, string ...$arguments): string => (string) (new ReflectionMethod($class, 'key'))->invoke(null, ...$arguments);
+
+    sentinelContract('stores.json', sentinelContractJson([
+        'note' => 'The cache stores: response vault payloads bound to the cache store (random nonces) for scope user:web:7, key digest digest-1, under app_key; the cache keys of idempotency records and nonces.',
+        'app_key' => 'base64:ISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0A=',
+        'snapshots' => array_map(static function (ResponseSnapshot $snapshot, int $index) use ($vault, $request): array {
+            $payload = sentinelContractWriting()
+                ? $vault->seal($snapshot, $request, 'cache')
+                : sentinelContractStored('stores.json')['snapshots'][$index]['vault'];
+            expect($vault->open($payload, $request, 'cache')?->toJson())->toBe($snapshot->toJson())
+                ->and($vault->open($payload, $request, 'database'))->toBeNull();
+
+            return ['status' => $snapshot->status, 'json' => $snapshot->toJson(), 'vault' => $payload];
+        }, $snapshots, array_keys($snapshots)),
+        'keys' => [
+            ['store' => 'idempotency', 'digest' => 'digest-1', 'key' => $key(CacheIdempotencyStore::class, 'digest-1')],
+            ['store' => 'nonce', 'purpose' => 'url:invoices.download', 'digest' => 'ZGlnZXN0', 'suffix' => 'issued', 'key' => $key(CacheNonceStore::class, 'url:invoices.download', 'ZGlnZXN0', 'issued')],
+            ['store' => 'nonce', 'purpose' => 'sig:http:partner', 'digest' => 'ZGlnZXN0', 'suffix' => 'used', 'key' => $key(CacheNonceStore::class, 'sig:http:partner', 'ZGlnZXN0', 'used')],
+        ],
+    ]));
+});
+
+it('matches the health report contract fixture', function (): void {
+    $names = array_map(static fn (HealthCheck $check): string => $check->name, app(CheckInstallationAction::class)->execute()->checks);
+    $report = new HealthReport([
+        new HealthCheck('configuration', HealthStatus::Ok, 'config/sentinel.php is valid'),
+        new HealthCheck('anchors', HealthStatus::Warning, 'none configured: a rollback of the whole database is undetectable (set SENTINEL_ANCHORS)'),
+        new HealthCheck('key_envelopes', HealthStatus::Warning, '1 database key(s) use the legacy envelope (sentinel.key/1) — run "sentinel:key:reseal"'),
+    ]);
+    $failing = new HealthReport([...$report->checks, new HealthCheck('tables', HealthStatus::Failure, 'missing: sentinel_keys on [sqlite]')]);
+    // `sentinel:check --json` (and `--strict`): the report, with `failed` as the command decided it.
+    $json = static fn (HealthReport $report, bool $strict): string => (string) json_encode(
+        [...$report->toArray(), 'failed' => $report->failed() || ($strict && $report->warnings() !== [])],
+        JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR,
+    );
+
+    sentinelContract('health-report.json', sentinelContractJson([
+        'names' => $names,
+        'statuses' => array_map(static fn (HealthStatus $status): string => $status->value, HealthStatus::cases()),
+        'outputs' => [
+            ['report' => 'warnings', 'strict' => false, 'json' => $json($report, false)],
+            ['report' => 'warnings', 'strict' => true, 'json' => $json($report, true)],
+            ['report' => 'failing', 'strict' => false, 'json' => $json($failing, false)],
+        ],
+    ]));
+});
+
+it('matches the soft deletes contract fixture', function (): void {
+    $class = 'SoftDeletingSealable'.bin2hex(random_bytes(4));
+
+    eval('final class '.$class.' extends '.Model::class.' implements '.Sealable::class.' {
+        use '.HasSeals::class.';
+        use '.SoftDeletes::class.';
+        protected $table = "invoices";
+        protected $guarded = [];
+        public static function defineSeals('.SealBuilder::class.' $seals): void {
+            $seals->seal("covers")->attributes("number", "deleted_at");
+            $seals->seal("plain")->attributes("number");
+            $seals->seal("computed")->attributes("number")->computed("one", static fn (): int => 1);
+        }
+    }');
+
+    $model = $class::query()->create(['number' => 'SD-1', 'amount' => '1.00']);
+    $id = $model->getKey();
+    $ledger = static fn (): array => LedgerEntry::query()->where('sealable_id', $id)->orderBy('seal')->orderBy('version')->get()
+        ->map(static fn (LedgerEntry $entry): array => [
+            'seal' => $entry->seal,
+            'version' => (int) $entry->version,
+            'event' => $entry->event->value ?? null,
+            'previous_status' => $entry->previous_status,
+        ])->all();
+    $steps = [['op' => 'create', 'ledger' => $ledger()]];
+
+    $model->delete();
+    $steps[] = ['op' => 'soft_delete', 'ledger' => $ledger()];
+
+    $model->restore();
+    $steps[] = ['op' => 'restore', 'ledger' => $ledger()];
+
+    $model->forceDelete();
+    $steps[] = ['op' => 'force_delete', 'ledger' => $ledger()];
+
+    sentinelContract('soft-deletes.json', sentinelContractJson([
+        'note' => 'A soft-deleting sealable with three seals: "covers" seals deleted_at, "plain" does not, "computed" has a computed field. The ledger of the row after each write.',
+        'seals' => ['covers' => ['number', 'deleted_at'], 'plain' => ['number'], 'computed' => ['number', 'c:one']],
+        'steps' => $steps,
+    ]));
+});
+
+it('matches the verified middleware and intact rule contract fixture', function (): void {
+    config()->set('app.debug', false);
+    Route::get('/fixture/{invoice}', static fn (Invoice $invoice): string => 'ok')
+        ->middleware([SubstituteBindings::class, 'sentinel.verified:invoice@financial']);
+
+    $invoice = invoice();
+    DB::table('invoices')->where('id', $invoice->id)->update(['amount' => '0.00']);
+    $responses = [];
+    $rules = [];
+
+    foreach (['en', 'sk'] as $locale) {
+        app()->setLocale($locale);
+        $response = $this->getJson("/fixture/{$invoice->id}");
+        $responses[] = ['locale' => $locale, 'status' => $response->getStatusCode(), 'body' => $response->getContent()];
+        $rules[] = [
+            'locale' => $locale,
+            'case' => 'tampered',
+            'message' => Validator::make(['invoice_id' => $invoice->id], ['invoice_id' => [new IntactSeal(Invoice::class, seal: 'financial')]])->errors()->first('invoice_id'),
+        ];
+    }
+
+    app()->setLocale('en');
+    $rules[] = [
+        'locale' => 'en',
+        'case' => 'missing',
+        'message' => Validator::make(['invoice_id' => 999999], ['invoice_id' => [new IntactSeal(Invoice::class)]])->errors()->first('invoice_id'),
+    ];
+
+    sentinelContract('verified.json', sentinelContractJson([
+        'note' => 'sentinel.verified refusing a tampered route model (a JSON request, app.debug off), and the IntactSeal rule messages for the attribute invoice_id.',
+        'responses' => $responses,
+        'rules' => $rules,
+    ]));
 });
