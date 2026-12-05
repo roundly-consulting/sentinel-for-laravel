@@ -874,7 +874,7 @@ it('matches the bulk reseal contract fixture', function (): void {
         'values' => ['amount' => '7.00'],
         'reason' => 'refused',
         'refused' => $refused,
-        'amounts' => DB::table('invoices')->whereIn('id', array_values($ids))->orderBy('id')->pluck('amount')->map(static fn ($amount): string => (string) $amount)->all(),
+        'amounts' => DB::table('invoices')->whereIn('id', array_values($ids))->orderBy('id')->pluck('amount')->map(static fn ($amount): string => (string) (int) $amount)->all(),
         'ledger' => $ledger(),
     ];
 
